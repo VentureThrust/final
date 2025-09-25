@@ -1,7 +1,7 @@
 'use client';
 
 import { projects } from "@/lib/placeholder-data";
-import { notFound } from "next/navigation";
+import { notFound, useParams } from "next/navigation";
 import Image from "next/image";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,12 +11,10 @@ import { Briefcase, MapPin, CheckCircle, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { useToast } from "@/hooks/use-toast";
 
-export default function ProjectDetailsPage({
-  params,
-}: {
-  params: { id: string };
-}) {
-  const project = projects.find((p) => p.id === params.id);
+export default function ProjectDetailsPage() {
+  const params = useParams();
+  const id = Array.isArray(params.id) ? params.id[0] : params.id;
+  const project = projects.find((p) => p.id === id);
   const { toast } = useToast();
 
   if (!project) {
