@@ -26,6 +26,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
+import Link from "next/link";
 
 export default function MyApplicationsPage() {
   const { toast } = useToast();
@@ -83,9 +84,11 @@ export default function MyApplicationsPage() {
                 </TableCell>
                 <TableCell>
                   <div className="flex items-center gap-2">
-                    <Button variant="outline" size="sm">
-                      View Project <ArrowUpRight className="ml-2 h-4 w-4" />
-                    </Button>
+                    <Link href={`/dashboard/project/${project.id}`}>
+                      <Button variant="outline" size="sm">
+                        View Project <ArrowUpRight className="ml-2 h-4 w-4" />
+                      </Button>
+                    </Link>
                     <Dialog>
                       <DialogTrigger asChild>
                         <Button variant="outline" size="sm">
