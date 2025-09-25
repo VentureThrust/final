@@ -1,86 +1,36 @@
-import { PageHeader } from "@/components/dashboard/page-header";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { MoreHorizontal, ArrowUpRight } from "lucide-react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import type { Metadata } from 'next';
+import './globals.css';
+import { Toaster } from '@/components/ui/toaster';
 
-const applicants = [
-    {
-        name: 'John Smith',
-        avatar: 'https://picsum.photos/seed/applicant1/40/40',
-        project: 'AI-Powered Personal Finance Advisor',
-        status: 'New'
-    },
-    {
-        name: 'Emily White',
-        avatar: 'https://picsum.photos/seed/applicant2/40/40',
-        project: 'Sustainable Packaging Marketplace',
-        status: 'In Review'
-    },
-    {
-        name: 'David Chen',
-        avatar: 'https://picsum.photos/seed/applicant3/40/40',
-        project: 'AI-Powered Personal Finance Advisor',
-        status: 'Contacted'
-    }
-]
+export const metadata: Metadata = {
+  title: 'StartupVerse',
+  description:
+    'A platform for startups at MVP stage to post their projects and for applicants to apply.',
+};
 
-export default function ApplicationsPage() {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <div className="space-y-8">
-      <PageHeader
-        title="Applications Received"
-        description="Review and manage applications for your projects."
-      />
-      <div className="rounded-lg border">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Applicant</TableHead>
-              <TableHead>Project</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Actions</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {applicants.map((applicant) => (
-              <TableRow key={applicant.name}>
-                <TableCell className="font-medium">
-                    <div className="flex items-center gap-3">
-                        <Avatar className="h-8 w-8">
-                            <AvatarImage src={applicant.avatar} alt={applicant.name}/>
-                            <AvatarFallback>{applicant.name.charAt(0)}</AvatarFallback>
-                        </Avatar>
-                        <span>{applicant.name}</span>
-                    </div>
-                </TableCell>
-                <TableCell>{applicant.project}</TableCell>
-                <TableCell>
-                  <Badge variant={applicant.status === 'New' ? 'default' : 'secondary'}>{applicant.status}</Badge>
-                </TableCell>
-                <TableCell>
-                    <div className="flex items-center gap-2">
-                        <Button variant="outline" size="sm">
-                            View Profile <ArrowUpRight className="ml-2 h-4 w-4"/>
-                        </Button>
-                        <Button variant="ghost" size="icon">
-                            <MoreHorizontal className="h-4 w-4" />
-                        </Button>
-                    </div>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
-    </div>
+    <html lang="en" className="dark">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="font-body antialiased">
+        {children}
+        <Toaster />
+      </body>
+    </html>
   );
 }

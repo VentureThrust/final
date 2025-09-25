@@ -61,24 +61,24 @@ export function SidebarNav() {
           <SidebarGroupLabel>For Startups</SidebarGroupLabel>
           <SidebarMenu>
             <SidebarMenuItem>
-              <Link href="/host-project" className="w-full">
-                <SidebarMenuButton isActive={isActive("/host-project")}>
+              <Link href="/dashboard/host-project" className="w-full">
+                <SidebarMenuButton isActive={isActive("/dashboard/host-project")}>
                   <PlusCircle />
                   <span>Host a Project</span>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <Link href="/my-projects" className="w-full">
-                <SidebarMenuButton isActive={isActive("/my-projects")}>
+              <Link href="/dashboard/my-projects" className="w-full">
+                <SidebarMenuButton isActive={isActive("/dashboard/my-projects")}>
                   <FolderKanban />
                   <span>My Projects</span>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
              <SidebarMenuItem>
-              <Link href="/applications" className="w-full">
-                <SidebarMenuButton isActive={isActive("/applications")}>
+              <Link href="/dashboard/applications" className="w-full">
+                <SidebarMenuButton isActive={isActive("/dashboard/applications")}>
                   <Briefcase />
                   <span>Applications</span>
                 </SidebarMenuButton>
@@ -91,16 +91,16 @@ export function SidebarNav() {
           <SidebarGroupLabel>For Applicants</SidebarGroupLabel>
           <SidebarMenu>
             <SidebarMenuItem>
-              <Link href="/my-applications" className="w-full">
-                <SidebarMenuButton isActive={isActive("/my-applications")}>
+              <Link href="/dashboard/my-applications" className="w-full">
+                <SidebarMenuButton isActive={isActive("/dashboard/my-applications")}>
                   <Users />
                   <span>My Applications</span>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
             <SidebarMenuItem>
-              <Link href="/saved-projects" className="w-full">
-                <SidebarMenuButton isActive={isActive("/saved-projects")}>
+              <Link href="/dashboard/saved-projects" className="w-full">
+                <SidebarMenuButton isActive={isActive("/dashboard/saved-projects")}>
                   <Heart />
                   <span>Saved Projects</span>
                 </SidebarMenuButton>

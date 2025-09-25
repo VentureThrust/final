@@ -1,14 +1,36 @@
-import { HostProjectForm } from "@/components/dashboard/host-project-form";
-import { PageHeader } from "@/components/dashboard/page-header";
+import type { Metadata } from 'next';
+import './globals.css';
+import { Toaster } from '@/components/ui/toaster';
 
-export default function HostProjectPage() {
-    return (
-        <div className="space-y-8 max-w-3xl">
-            <PageHeader
-                title="Host a New Project"
-                description="Fill in the details below to list your project on StartupVerse."
-            />
-            <HostProjectForm />
-        </div>
-    );
+export const metadata: Metadata = {
+  title: 'StartupVerse',
+  description:
+    'A platform for startups at MVP stage to post their projects and for applicants to apply.',
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" className="dark">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="font-body antialiased">
+        {children}
+        <Toaster />
+      </body>
+    </html>
+  );
 }

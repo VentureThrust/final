@@ -1,65 +1,36 @@
-import { PageHeader } from "@/components/dashboard/page-header";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import { Badge } from "@/components/ui/badge";
-import { myApplications } from "@/lib/placeholder-data";
-import { Button } from "@/components/ui/button";
-import { ArrowUpRight, MessageSquare } from "lucide-react";
-import Image from "next/image";
+import type { Metadata } from 'next';
+import './globals.css';
+import { Toaster } from '@/components/ui/toaster';
 
-export default function MyApplicationsPage() {
+export const metadata: Metadata = {
+  title: 'StartupVerse',
+  description:
+    'A platform for startups at MVP stage to post their projects and for applicants to apply.',
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <div className="space-y-8">
-      <PageHeader
-        title="My Applications"
-        description="Track the status of your applications to startup projects."
-      />
-      <div className="rounded-lg border">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Project</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Actions</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {myApplications.map((project) => (
-              <TableRow key={project.id}>
-                <TableCell className="font-medium">
-                    <div className="flex items-center gap-3">
-                        <Image src={project.logoUrl} alt={project.company} width={32} height={32} className="rounded-md"/>
-                        <div className="flex flex-col">
-                           <span>{project.title}</span>
-                           <span className="text-xs text-muted-foreground">{project.company}</span>
-                        </div>
-                    </div>
-                </TableCell>
-                <TableCell>
-                  <Badge variant={project.status === 'Accepted' ? 'default' : 'secondary'}>{project.status}</Badge>
-                </TableCell>
-                <TableCell>
-                    <div className="flex items-center gap-2">
-                        <Button variant="outline" size="sm">
-                            View Project <ArrowUpRight className="ml-2 h-4 w-4"/>
-                        </Button>
-                         <Button variant="outline" size="sm">
-                            <MessageSquare className="mr-2 h-4 w-4"/>
-                            Message
-                        </Button>
-                    </div>
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
-    </div>
+    <html lang="en" className="dark">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="font-body antialiased">
+        {children}
+        <Toaster />
+      </body>
+    </html>
   );
 }

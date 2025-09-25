@@ -1,79 +1,36 @@
-import { PageHeader } from "@/components/dashboard/page-header";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { user } from "@/lib/placeholder-data";
-import { Edit } from "lucide-react";
+import type { Metadata } from 'next';
+import './globals.css';
+import { Toaster } from '@/components/ui/toaster';
 
-export default function ProfilePage() {
-    const { profile } = user;
+export const metadata: Metadata = {
+  title: 'StartupVerse',
+  description:
+    'A platform for startups at MVP stage to post their projects and for applicants to apply.',
+};
 
-    return (
-        <div className="space-y-8">
-            <PageHeader
-                title="My Profile"
-                description="View and manage your personal and professional information."
-            >
-                <Button variant="outline">
-                    <Edit className="mr-2 h-4 w-4"/>
-                    Edit Profile
-                </Button>
-            </PageHeader>
-            <div className="grid gap-8 lg:grid-cols-3">
-                <div className="lg:col-span-2 space-y-8">
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline">About</CardTitle>
-                        </CardHeader>
-                        <CardContent className="space-y-4">
-                           <div>
-                             <h3 className="font-semibold text-primary">{profile.startup}</h3>
-                             <p className="text-sm text-muted-foreground">{profile.startupDescription}</p>
-                           </div>
-                           <div>
-                             <h3 className="font-semibold">Experience</h3>
-                             <p className="text-sm text-muted-foreground">{profile.experience}</p>
-                           </div>
-                        </CardContent>
-                    </Card>
-                     <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline">Looking For</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <p className="text-sm text-muted-foreground">{profile.lookingFor}</p>
-                        </CardContent>
-                    </Card>
-                </div>
-                <div className="lg:col-span-1 space-y-8">
-                    <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline">Details</CardTitle>
-                        </CardHeader>
-                        <CardContent className="space-y-4 text-sm">
-                            <div className="flex justify-between">
-                                <span className="text-muted-foreground">Name</span>
-                                <span className="font-medium">{profile.name}</span>
-                            </div>
-                            <div className="flex justify-between">
-                                <span className="text-muted-foreground">College</span>
-                                <span className="font-medium">{profile.college}</span>
-                            </div>
-                            <div className="flex justify-between">
-                                <span className="text-muted-foreground">Companies</span>
-                                <span className="font-medium">{profile.companies}</span>
-                            </div>
-                        </CardContent>
-                    </Card>
-                     <Card>
-                        <CardHeader>
-                            <CardTitle className="font-headline">Skills</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <p className="text-sm text-muted-foreground">{profile.skills}</p>
-                        </CardContent>
-                    </Card>
-                </div>
-            </div>
-        </div>
-    );
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" className="dark">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="font-body antialiased">
+        {children}
+        <Toaster />
+      </body>
+    </html>
+  );
 }

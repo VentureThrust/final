@@ -1,26 +1,36 @@
-import { PageHeader } from "@/components/dashboard/page-header";
-import { savedProjects } from "@/lib/placeholder-data";
-import { ProjectCard } from "@/components/dashboard/project-card";
+import type { Metadata } from 'next';
+import './globals.css';
+import { Toaster } from '@/components/ui/toaster';
 
-export default function SavedProjectsPage() {
+export const metadata: Metadata = {
+  title: 'StartupVerse',
+  description:
+    'A platform for startups at MVP stage to post their projects and for applicants to apply.',
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <div className="space-y-8">
-      <PageHeader
-        title="Saved Projects"
-        description="Your bookmarked projects for future reference."
-      />
-       {savedProjects.length > 0 ? (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {savedProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} isSaved={true} />
-          ))}
-        </div>
-      ) : (
-        <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/30 p-12 text-center">
-            <h3 className="text-lg font-semibold">No saved projects</h3>
-            <p className="mt-2 text-sm text-muted-foreground">You haven't saved any projects yet. Start discovering!</p>
-        </div>
-      )}
-    </div>
+    <html lang="en" className="dark">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="font-body antialiased">
+        {children}
+        <Toaster />
+      </body>
+    </html>
   );
 }
