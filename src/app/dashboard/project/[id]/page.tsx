@@ -1,3 +1,5 @@
+'use client';
+
 import { projects } from "@/lib/placeholder-data";
 import { notFound } from "next/navigation";
 import Image from "next/image";
@@ -7,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Briefcase, MapPin, CheckCircle, ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import { useToast } from "@/hooks/use-toast";
 
 export default function ProjectDetailsPage({
   params,
@@ -14,17 +17,25 @@ export default function ProjectDetailsPage({
   params: { id: string };
 }) {
   const project = projects.find((p) => p.id === params.id);
+  const { toast } = useToast();
 
   if (!project) {
     notFound();
   }
+
+  const handleApply = () => {
+    toast({
+      title: "Application Sent!",
+      description: `You have successfully applied to "${project.title}".`,
+    });
+  };
 
   const incentives = project.incentives.split(',').map(s => s.trim());
 
   return (
     <div className="space-y-8">
       <div className="flex items-center gap-4">
-        <Link href="/dashboard/my-applications">
+        <Link href="/dashboard">
           <Button variant="outline" size="icon">
             <ArrowLeft className="h-4 w-4" />
           </Button>
@@ -97,7 +108,7 @@ export default function ProjectDetailsPage({
                     ))}
                 </CardContent>
             </Card>
-             <Button size="lg" className="w-full">Apply Now</Button>
+             <Button size="lg" className="w-full" onClick={handleApply}>Apply Now</Button>
         </div>
       </div>
     </div>

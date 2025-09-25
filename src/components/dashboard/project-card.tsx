@@ -1,3 +1,5 @@
+'use client';
+
 import {
   Card,
   CardContent,
@@ -11,6 +13,8 @@ import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { Briefcase, Heart, MapPin, CheckCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useToast } from "@/hooks/use-toast";
+import Link from "next/link";
 
 type Project = {
   id: string;
@@ -31,6 +35,14 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, isSaved = false }: ProjectCardProps) {
   const incentives = project.incentives.split(',').map(s => s.trim());
+  const { toast } = useToast();
+
+  const handleApply = () => {
+    toast({
+      title: "Application Sent!",
+      description: `You have successfully applied to "${project.title}".`,
+    });
+  };
 
   return (
     <Card className="flex flex-col h-full">
@@ -44,7 +56,9 @@ export function ProjectCard({ project, isSaved = false }: ProjectCardProps) {
           data-ai-hint="logo"
         />
         <div>
-          <CardTitle className="font-headline text-lg">{project.title}</CardTitle>
+            <Link href={`/dashboard/project/${project.id}`} className="hover:underline">
+              <CardTitle className="font-headline text-lg">{project.title}</CardTitle>
+            </Link>
           <CardDescription>{project.company}</CardDescription>
         </div>
       </CardHeader>
@@ -80,7 +94,7 @@ export function ProjectCard({ project, isSaved = false }: ProjectCardProps) {
             ))}
         </div>
         <div className="flex w-full items-center justify-between">
-          <Button>Apply Now</Button>
+          <Button onClick={handleApply}>Apply Now</Button>
           <Button variant="ghost" size="icon">
             <Heart className={cn("h-5 w-5", isSaved && "fill-red-500 text-red-500")} />
             <span className="sr-only">Save project</span>
