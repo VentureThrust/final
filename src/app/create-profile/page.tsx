@@ -1,4 +1,4 @@
-import { CreateProfileForm } from "@/components/profile/create-profile-form";
+import { CreateProfileChat } from "@/components/profile/create-profile-chat";
 import { Rocket } from "lucide-react";
 import Link from "next/link";
 
@@ -11,7 +11,7 @@ export default function CreateProfilePage() {
           <span>StartupVerse</span>
         </Link>
       </div>
-      <CreateProfileForm />
+      <CreateProfileChat />
     </div>
   );
 }
