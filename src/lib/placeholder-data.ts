@@ -69,3 +69,36 @@ export const initialProjects = [
     industry: 'HealthTech'
   },
 ];
+
+export const initialConversations = [
+    {
+      id: 'convo-1',
+      applicantName: 'John Smith',
+      applicantAvatar: 'https://picsum.photos/seed/applicant1/40/40',
+      projectName: 'AI-Powered Personal Finance Advisor',
+      messages: [
+        { id: 'msg-1', sender: 'them', text: 'Hello! I am very interested in your AI Finance Advisor project. My background in machine learning and Python seems like a great fit.', timestamp: '10:30 AM' },
+        { id: 'msg-2', sender: 'me', text: "Hi John, thanks for reaching out. Your experience does look promising. Could you tell me more about your work with financial data?", timestamp: '10:32 AM' },
+        { id: 'msg-3', sender: 'them', text: "Certainly! At my previous role at QuantCorp, I developed several predictive models for stock market trends, which reduced prediction errors by 15%.", timestamp: '10:35 AM' },
+      ],
+    },
+    {
+      id: 'convo-2',
+      applicantName: 'Emily White',
+      applicantAvatar: 'https://picsum.photos/seed/applicant2/40/40',
+      projectName: 'Sustainable Packaging Marketplace',
+      messages: [
+        { id: 'msg-4', sender: 'them', text: "Hi there! I'm a full-stack developer with a passion for sustainability. I'd love to contribute to the EcoPack marketplace.", timestamp: '11:05 AM' },
+      ],
+    },
+     {
+      id: 'convo-3',
+      applicantName: 'David Chen',
+      applicantAvatar: 'https://picsum.photos/seed/applicant3/40/40',
+      projectName: 'AI-Powered Personal Finance Advisor',
+      messages: [
+        { id: 'msg-5', sender: 'them', text: 'Hey, I saw your project listing and it aligns perfectly with my career goals. I have 5 years of experience building scalable apps with React Native.', timestamp: 'Yesterday' },
+        { id: 'msg-6', sender: 'me', text: 'Hi David, great to hear. Do you have a portfolio you could share?', timestamp: 'Yesterday' },
+      ],
+    },
+  ];

@@ -1,6 +1,6 @@
 "use client";
 
-import { initialProjects } from "@/lib/placeholder-data";
+import { initialProjects, initialConversations } from "@/lib/placeholder-data";
 import { createContext, useContext, useState, type ReactNode, useEffect } from "react";
 
 export type Project = {
@@ -33,6 +33,22 @@ export type UserProfile = {
     bio: string;
 }
 
+export type Message = {
+    id: string;
+    sender: 'me' | 'them';
+    text: string;
+    timestamp: string;
+};
+  
+export type Conversation = {
+    id: string;
+    applicantName: string;
+    applicantAvatar: string;
+    projectName: string;
+    messages: Message[];
+};
+  
+
 // Helper function to create a blank profile
 const createInitialProfile = (): UserProfile => ({
     name: '',
@@ -59,6 +75,8 @@ type AppContextType = {
   addApplication: (application: Application) => void;
   savedProjects: Project[];
   toggleSaveProject: (project: Project) => void;
+  conversations: Conversation[];
+  addMessage: (conversationId: string, messageText: string) => void;
 };
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -68,6 +86,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [projects, setProjects] = useState<Project[]>(initialProjects);
   const [myApplications, setMyApplications] = useState<Application[]>([]);
   const [savedProjects, setSavedProjects] = useState<Project[]>([]);
+  const [conversations, setConversations] = useState<Conversation[]>(initialConversations);
+
 
   // Initialize profile with a random avatar if one isn't set
   useEffect(() => {
@@ -105,6 +125,25 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setProfile(prev => ({ ...prev, email }));
   };
 
+  const addMessage = (conversationId: string, messageText: string) => {
+    const newMessage: Message = {
+        id: new Date().toISOString(),
+        sender: 'me',
+        text: messageText,
+        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    };
+
+    setConversations(prev => prev.map(convo => {
+        if (convo.id === conversationId) {
+            return {
+                ...convo,
+                messages: [...convo.messages, newMessage]
+            };
+        }
+        return convo;
+    }));
+  };
+
   return (
     <AppContext.Provider
       value={{
@@ -116,7 +155,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
         myApplications,
         addApplication,
         savedProjects,
-        toggleSaveProject
+        toggleSaveProject,
+        conversations,
+        addMessage
       }}
     >
       {children}

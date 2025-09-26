@@ -11,7 +11,6 @@ import {
   SidebarContent,
   SidebarGroup,
   SidebarGroupLabel,
-  useSidebar,
 } from "@/components/ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -23,6 +22,7 @@ import {
   PlusCircle,
   Rocket,
   Users,
+  Mail,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -35,6 +35,7 @@ import {
 } from "../ui/tooltip";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { useSidebar } from "@/components/ui/sidebar";
 
 function ProfileLink() {
     const { profile } = useAppContext();
@@ -54,10 +55,10 @@ function ProfileLink() {
                 <TooltipTrigger asChild>
                 <Link href="/dashboard/profile" className="w-full">
                   <div className={cn(
-                      "flex items-center gap-1 p-2 rounded-md hover:bg-sidebar-accent",
+                      "flex items-center gap-3 p-2 rounded-md hover:bg-sidebar-accent",
                       state === 'collapsed' && "justify-center"
                     )}>
-                    <Avatar>
+                    <Avatar className={cn(state === 'collapsed' && "h-8 w-8")}>
                       <AvatarImage src={profile.avatarUrl} alt={profile.name} />
                       <AvatarFallback>{getInitials(profile.name)}</AvatarFallback>
                     </Avatar>
@@ -79,9 +80,9 @@ function ProfileLink() {
                 side="right"
                 align="center"
                 hidden={state !== "collapsed"}
-                className="w-52"
+                className="w-auto"
               >
-                <div className="flex flex-col text-left">
+                <div className="flex flex-col text-left p-1">
                   <span className="font-semibold">{profile.name}</span>
                   <span className="text-xs text-muted-foreground">
                     {profile.email}
@@ -163,6 +164,17 @@ export function SidebarNav() {
                 >
                   <Briefcase />
                   <span>Applications</span>
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <Link href="/dashboard/messages" className="w-full">
+                <SidebarMenuButton
+                  tooltip="Messages"
+                  isActive={isActive("/dashboard/messages")}
+                >
+                  <Mail />
+                  <span>Messages</span>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
