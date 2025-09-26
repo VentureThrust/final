@@ -21,8 +21,10 @@ import { PageHeader } from '@/components/dashboard/page-header';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Wand2 } from 'lucide-react';
+import { Upload, Wand2 } from 'lucide-react';
 import type { UserProfile } from '@/context/app-context';
+import type { ChangeEvent } from 'react';
+import { useRef } from 'react';
 
 const profileFormSchema = z.object({
   name: z.string().min(2, {
@@ -53,6 +55,7 @@ export default function EditProfilePage() {
   const { profile, setProfile } = useAppContext();
   const router = useRouter();
   const { toast } = useToast();
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const form = useForm<ProfileFormValues>({
     resolver: zodResolver(profileFormSchema),
@@ -92,6 +95,25 @@ export default function EditProfilePage() {
       description: 'A new avatar has been generated for you.',
     });
   }
+  
+  const handleUploadClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setProfile({ ...profile, avatarUrl: reader.result as string });
+        toast({
+            title: 'Avatar Updated!',
+            description: 'Your new avatar has been uploaded.',
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+  };
 
   return (
     <div className="space-y-8 max-w-3xl">
@@ -104,10 +126,23 @@ export default function EditProfilePage() {
             <AvatarImage src={profile.avatarUrl} alt={profile.name}/>
             <AvatarFallback>{profile.name?.charAt(0)}</AvatarFallback>
         </Avatar>
-        <Button variant="outline" onClick={handleGenerateAvatar}>
-            <Wand2 className="mr-2 h-4 w-4"/>
-            Generate New Avatar
-        </Button>
+        <div className="flex flex-col sm:flex-row gap-2">
+            <Button variant="outline" onClick={handleGenerateAvatar}>
+                <Wand2 className="mr-2 h-4 w-4"/>
+                Generate New Avatar
+            </Button>
+            <Button variant="outline" onClick={handleUploadClick}>
+                <Upload className="mr-2 h-4 w-4"/>
+                Upload Image
+            </Button>
+            <Input 
+                type="file"
+                ref={fileInputRef}
+                onChange={handleFileChange}
+                className="hidden"
+                accept="image/png, image/jpeg, image/gif"
+            />
+        </div>
       </div>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
