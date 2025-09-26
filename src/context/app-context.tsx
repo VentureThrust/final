@@ -1,3 +1,4 @@
+
 "use client";
 
 import { initialProjects, initialConversations } from "@/lib/placeholder-data";
@@ -71,6 +72,7 @@ type AppContextType = {
   setEmail: (email: string) => void;
   projects: Project[];
   addProject: (project: Project) => void;
+  removeProject: (projectId: string) => void;
   myApplications: Application[];
   addApplication: (application: Application) => void;
   savedProjects: Project[];
@@ -101,6 +103,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const addProject = (project: Project) => {
     setProjects(prev => [project, ...prev]);
+  };
+  
+  const removeProject = (projectId: string) => {
+    setProjects(prev => prev.filter(p => p.id !== projectId));
   };
 
   const addApplication = (application: Application) => {
@@ -152,6 +158,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setEmail,
         projects,
         addProject,
+        removeProject,
         myApplications,
         addApplication,
         savedProjects,
