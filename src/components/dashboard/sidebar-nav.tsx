@@ -34,6 +34,7 @@ import {
   TooltipTrigger,
 } from "../ui/tooltip";
 import { useEffect, useState } from "react";
+import { cn } from "@/lib/utils";
 
 export function SidebarNav() {
   const pathname = usePathname();
@@ -154,12 +155,18 @@ export function SidebarNav() {
             <Tooltip>
               <TooltipTrigger asChild>
                 <Link href="/dashboard/profile" className="w-full">
-                  <div className="flex items-center gap-3 p-2 rounded-md hover:bg-sidebar-accent">
+                  <div className={cn(
+                      "flex items-center gap-1 p-2 rounded-md hover:bg-sidebar-accent",
+                      state === 'collapsed' && "justify-center"
+                    )}>
                     <Avatar>
                       <AvatarImage src={profile.avatarUrl} alt={profile.name} />
                       <AvatarFallback>{getInitials(profile.name)}</AvatarFallback>
                     </Avatar>
-                    <div className="flex flex-col overflow-hidden">
+                    <div className={cn(
+                        "flex flex-col overflow-hidden",
+                        state === 'collapsed' && "hidden"
+                      )}>
                       <span className="text-sm font-semibold truncate">
                         {profile.name}
                       </span>
