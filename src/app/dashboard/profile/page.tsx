@@ -79,6 +79,7 @@ export default function ProfilePage() {
                                     <div key={skill} className="text-sm bg-secondary text-secondary-foreground rounded-full px-3 py-1">
                                         {skill.trim()}
                                     </div>
+
                                 ))}
                             </div>
                         </CardContent>
