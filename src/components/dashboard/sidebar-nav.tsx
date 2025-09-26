@@ -98,6 +98,7 @@ function ProfileLink() {
 export function SidebarNav() {
   const pathname = usePathname();
   const [isClient, setIsClient] = useState(false);
+  const { state } = useSidebar();
 
   useEffect(() => {
     setIsClient(true);
@@ -110,7 +111,7 @@ export function SidebarNav() {
       <SidebarHeader>
         <Link href="/dashboard" className="flex items-center gap-2">
           <Rocket className="h-6 w-6 text-primary" />
-          <h1 className="font-headline text-lg font-semibold">StartupVerse</h1>
+          <h1 className={cn("font-headline text-lg font-semibold transition-all duration-300", state === 'collapsed' && 'w-0 opacity-0')}>StartupVerse</h1>
         </Link>
       </SidebarHeader>
       <SidebarContent>
@@ -124,7 +125,7 @@ export function SidebarNav() {
                   isActive={isActive("/dashboard")}
                 >
                   <Home />
-                  <span>Discover Projects</span>
+                  <span className={cn('transition-all duration-300', state === 'collapsed' && 'w-0 opacity-0')}>Discover Projects</span>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
@@ -141,7 +142,7 @@ export function SidebarNav() {
                   isActive={isActive("/dashboard/host-project")}
                 >
                   <PlusCircle />
-                  <span>Host a Project</span>
+                  <span className={cn('transition-all duration-300', state === 'collapsed' && 'w-0 opacity-0')}>Host a Project</span>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
@@ -152,7 +153,7 @@ export function SidebarNav() {
                   isActive={isActive("/dashboard/my-projects")}
                 >
                   <FolderKanban />
-                  <span>My Projects</span>
+                  <span className={cn('transition-all duration-300', state === 'collapsed' && 'w-0 opacity-0')}>My Projects</span>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
@@ -163,7 +164,7 @@ export function SidebarNav() {
                   isActive={isActive("/dashboard/applications")}
                 >
                   <Briefcase />
-                  <span>Applications</span>
+                  <span className={cn('transition-all duration-300', state === 'collapsed' && 'w-0 opacity-0')}>Applications</span>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
@@ -174,7 +175,7 @@ export function SidebarNav() {
                   isActive={isActive("/dashboard/messages")}
                 >
                   <Mail />
-                  <span>Messages</span>
+                  <span className={cn('transition-all duration-300', state === 'collapsed' && 'w-0 opacity-0')}>Messages</span>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
@@ -191,7 +192,7 @@ export function SidebarNav() {
                   isActive={isActive("/dashboard/my-applications")}
                 >
                   <Users />
-                  <span>My Applications</span>
+                  <span className={cn('transition-all duration-300', state === 'collapsed' && 'w-0 opacity-0')}>My Applications</span>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
@@ -202,7 +203,7 @@ export function SidebarNav() {
                   isActive={isActive("/dashboard/saved-projects")}
                 >
                   <Heart />
-                  <span>Saved Projects</span>
+                  <span className={cn('transition-all duration-300', state === 'collapsed' && 'w-0 opacity-0')}>Saved Projects</span>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
@@ -215,7 +216,7 @@ export function SidebarNav() {
         <Link href="/" className="w-full">
           <SidebarMenuButton tooltip="Logout">
             <LogOut />
-            <span>Logout</span>
+            <span className={cn('transition-all duration-300', state === 'collapsed' && 'w-0 opacity-0')}>Logout</span>
           </SidebarMenuButton>
         </Link>
       </SidebarFooter>

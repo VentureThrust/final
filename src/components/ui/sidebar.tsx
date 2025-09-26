@@ -9,10 +9,7 @@ import { PanelLeft } from "lucide-react"
 import { useIsMobile } from "@/hooks/use-mobile"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Separator } from "@/components/ui/separator"
 import { Sheet, SheetContent } from "@/components/ui/sheet"
-import { Skeleton } from "@/components/ui/skeleton"
 import {
   Tooltip,
   TooltipContent,
@@ -24,7 +21,7 @@ const SIDEBAR_COOKIE_NAME = "sidebar_state"
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7
 const SIDEBAR_WIDTH = "16rem"
 const SIDEBAR_WIDTH_MOBILE = "18rem"
-const SIDEBAR_WIDTH_ICON = "3.5rem" // Increased width for better spacing
+const SIDEBAR_WIDTH_ICON = "3.5rem" 
 const SIDEBAR_KEYBOARD_SHORTCUT = "b"
 
 type SidebarContext = {
@@ -58,7 +55,7 @@ const SidebarProvider = React.forwardRef<
 >(
   (
     {
-      defaultOpen = false,
+      defaultOpen = true, // Default to open
       open: openProp,
       onOpenChange: setOpenProp,
       className,
@@ -71,7 +68,6 @@ const SidebarProvider = React.forwardRef<
     const isMobile = useIsMobile()
     const [openMobile, setOpenMobile] = React.useState(false)
     
-    // Read initial state from cookie
     const getInitialOpenState = () => {
         if (typeof window === 'undefined') return defaultOpen;
         const cookieValue = document.cookie
@@ -98,14 +94,12 @@ const SidebarProvider = React.forwardRef<
       [setOpenProp, open]
     )
 
-    // Helper to toggle the sidebar.
     const toggleSidebar = React.useCallback(() => {
       return isMobile
         ? setOpenMobile((open) => !open)
         : setOpen((open) => !open)
     }, [isMobile, setOpen, setOpenMobile])
 
-    // Adds a keyboard shortcut to toggle the sidebar.
     React.useEffect(() => {
       const handleKeyDown = (event: KeyboardEvent) => {
         if (
@@ -148,7 +142,7 @@ const SidebarProvider = React.forwardRef<
               } as React.CSSProperties
             }
             className={cn(
-              "group/sidebar-wrapper flex min-h-svh w-full has-[[data-variant=inset]]:bg-sidebar",
+              "group/sidebar-wrapper flex min-h-svh w-full",
               className
             )}
             ref={ref}
@@ -165,39 +159,17 @@ SidebarProvider.displayName = "SidebarProvider"
 
 const Sidebar = React.forwardRef<
   HTMLDivElement,
-  React.ComponentProps<"div"> & {
-    side?: "left" | "right"
-    variant?: "sidebar" | "floating" | "inset"
-    collapsible?: "icon" | "none"
-  }
+  React.ComponentProps<"div">
 >(
   (
     {
-      side = "left",
-      variant = "sidebar",
-      collapsible = "icon",
       className,
       children,
       ...props
     },
     ref
   ) => {
-    const { isMobile, state, open, openMobile, setOpenMobile } = useSidebar()
-
-    if (collapsible === "none") {
-      return (
-        <div
-          className={cn(
-            "flex h-full w-[--sidebar-width] flex-col bg-sidebar text-sidebar-foreground",
-            className
-          )}
-          ref={ref}
-          {...props}
-        >
-          {children}
-        </div>
-      )
-    }
+    const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
 
     if (isMobile) {
       return (
@@ -205,13 +177,13 @@ const Sidebar = React.forwardRef<
           <SheetContent
             data-sidebar="sidebar"
             data-mobile="true"
-            className="w-[--sidebar-width] bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
+            className="w-[var(--sidebar-width-mobile)] bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
             style={
               {
-                "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
+                "--sidebar-width-mobile": SIDEBAR_WIDTH_MOBILE,
               } as React.CSSProperties
             }
-            side={side}
+            side="left"
           >
             <div className="flex h-full w-full flex-col">{children}</div>
           </SheetContent>
@@ -222,43 +194,15 @@ const Sidebar = React.forwardRef<
     return (
       <div
         ref={ref}
-        className="group peer hidden md:block text-sidebar-foreground"
+        className={cn(
+            "hidden md:block text-sidebar-foreground border-r bg-sidebar transition-[width] duration-300 ease-in-out",
+            state === 'expanded' ? "w-[var(--sidebar-width)]" : "w-[var(--sidebar-width-icon)]",
+            className
+        )}
         data-state={state}
-        data-collapsible={collapsible}
-        data-variant={variant}
-        data-side={side}
-        onMouseEnter={() => {
-            if (collapsible === "icon") {
-              // setState to open
-            }
-        }}
-        onMouseLeave={() => {
-             if (collapsible === "icon") {
-              // setState to closed
-            }
-        }}
         {...props}
       >
-        <div
-          className={cn(
-            "duration-200 relative h-svh bg-transparent transition-[width] ease-in-out",
-            open ? "w-[--sidebar-width]" : "w-[--sidebar-width-icon]",
-            variant === "floating" || variant === "inset"
-              ? "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)_+_theme(spacing.4))]"
-              : "",
-            className
-          )}
-        >
-        <div
-          data-sidebar="sidebar"
-          className={cn("fixed inset-y-0 z-40 flex h-svh flex-col border-r bg-sidebar transition-[width] duration-200 ease-in-out",
-            open ? "w-[--sidebar-width]" : "w-[--sidebar-width-icon]",
-            className
-          )}
-        >
-            {children}
-        </div>
-        </div>
+        <div className="flex h-full flex-col w-full">{children}</div>
       </div>
     )
   }
@@ -297,14 +241,11 @@ const SidebarInset = React.forwardRef<
   HTMLDivElement,
   React.ComponentProps<"main">
 >(({ className, ...props }, ref) => {
-  const { open, isMobile } = useSidebar();
-  
   return (
     <main
       ref={ref}
       className={cn(
-        "relative flex min-h-svh flex-1 flex-col bg-background transition-[margin-left] duration-200 ease-in-out",
-        !isMobile && (open ? "md:ml-[16rem]" : "md:ml-[3.5rem]"), // Adjust based on sidebar width
+        "relative flex min-h-svh flex-1 flex-col bg-background",
         className
       )}
       {...props}
@@ -392,8 +333,8 @@ const SidebarGroupLabel = React.forwardRef<
       ref={ref}
       data-sidebar="group-label"
       className={cn(
-        "flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-sidebar-foreground/70 outline-none ring-sidebar-ring focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 transition-all duration-200",
-        state === 'collapsed' && 'opacity-0 h-0 p-0 m-0',
+        "flex h-8 shrink-0 items-center rounded-md px-2 text-xs font-medium text-sidebar-foreground/70 outline-none ring-sidebar-ring focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 transition-opacity duration-300",
+        state === 'collapsed' && 'opacity-0 h-0 p-0 m-0 pointer-events-none',
         className
       )}
       {...props}
@@ -481,7 +422,6 @@ const SidebarMenuButton = React.forwardRef<
       </Comp>
     )
     
-    // Only show tooltip when sidebar is collapsed and not on mobile
     if (state === 'collapsed' && !isMobile && tooltip) {
        return (
             <Tooltip>
