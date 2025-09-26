@@ -1,6 +1,6 @@
 import { AppProvider } from "@/context/app-context";
 import { SidebarNav } from "@/components/dashboard/sidebar-nav";
-import { SidebarInset } from "@/components/ui/sidebar";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 
 export default function DashboardLayout({
   children,
@@ -9,10 +9,12 @@ export default function DashboardLayout({
 }) {
   return (
     <AppProvider>
-      <SidebarNav />
-      <SidebarInset>
-        <div className="p-4 sm:p-6 lg:p-8">{children}</div>
-      </SidebarInset>
+      <SidebarProvider>
+        <SidebarNav />
+        <SidebarInset>
+          <div className="p-4 sm:p-6 lg:p-8">{children}</div>
+        </SidebarInset>
+      </SidebarProvider>
     </AppProvider>
   );
 }
