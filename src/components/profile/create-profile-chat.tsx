@@ -50,7 +50,7 @@ export function CreateProfileChat() {
     { sender: 'bot', text: questions[0].question },
   ]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [formData, setFormData] = useState<Partial<UserProfile>>(profile || {});
+  const [formData, setFormData] = useState<Partial<UserProfile>>({});
   const [inputValue, setInputValue] = useState("");
   const [generatedProfileBio, setGeneratedProfileBio] = useState("");
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { initialProjects, initialUser } from "@/lib/placeholder-data";
+import { initialProjects } from "@/lib/placeholder-data";
 import { createContext, useContext, useState, type ReactNode } from "react";
 
 export type Project = {
@@ -33,6 +33,22 @@ export type UserProfile = {
     bio: string;
 }
 
+// Helper function to create a blank profile
+const createInitialProfile = (): UserProfile => ({
+    name: '',
+    email: 'user@example.com', // A default email
+    avatarUrl: `https://picsum.photos/seed/${Math.random()}/100/100`, // A random avatar
+    startup: '',
+    experience: '',
+    skills: '',
+    lookingFor: '',
+    startupDescription: '',
+    college: '',
+    companies: '',
+    bio: '',
+});
+
+
 type AppContextType = {
   profile: UserProfile;
   setProfile: (profile: UserProfile) => void;
@@ -47,11 +63,7 @@ type AppContextType = {
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [profile, setProfile] = useState<UserProfile>({
-    ...initialUser.profile,
-    email: initialUser.email,
-    avatarUrl: initialUser.avatarUrl,
-  });
+  const [profile, setProfile] = useState<UserProfile>(createInitialProfile());
   const [projects, setProjects] = useState<Project[]>(initialProjects);
   const [myApplications, setMyApplications] = useState<Application[]>([]);
   const [savedProjects, setSavedProjects] = useState<Project[]>([]);

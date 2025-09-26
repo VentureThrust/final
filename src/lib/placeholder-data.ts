@@ -1,23 +1,6 @@
 // This file is now primarily for providing initial data to the context.
 // The application state will manage changes from here on.
 
-export const initialUser = {
-  name: 'Alex Doe',
-  email: 'alex.doe@example.com',
-  avatarUrl: 'https://picsum.photos/seed/user-avatar/100/100',
-  profile: {
-    name: 'Alex Doe',
-    startup: 'Innovate Inc.',
-    experience: '5 years as a full-stack developer at a FAANG company.',
-    skills: 'React, Node.js, Python, AWS, System Design',
-    lookingFor: 'A co-founder with a strong background in marketing and business development.',
-    startupDescription: 'A platform to connect local farmers directly with consumers using a subscription model.',
-    college: 'Stanford University',
-    companies: 'Google, Facebook',
-    bio: ''
-  },
-};
-
 export const initialProjects = [
   {
     id: '1',
