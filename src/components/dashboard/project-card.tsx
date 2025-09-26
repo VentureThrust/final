@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -17,6 +18,17 @@ import { useToast } from "@/hooks/use-toast";
 import Link from "next/link";
 import type { Project } from "@/context/app-context";
 import { useAppContext } from "@/context/app-context";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 
 interface ProjectCardProps {
   project: Project;
@@ -96,7 +108,31 @@ export function ProjectCard({ project }: ProjectCardProps) {
             ))}
         </div>
         <div className="flex w-full items-center justify-between">
-          <Button onClick={handleApply}>Apply Now</Button>
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button>Apply Now</Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-[425px]">
+              <DialogHeader>
+                <DialogTitle>Apply to {project.title}</DialogTitle>
+                <DialogDescription>
+                  Send a message to {project.company} along with your application.
+                </DialogDescription>
+              </DialogHeader>
+              <div className="grid gap-4 py-4">
+                <div className="grid w-full items-center gap-1.5">
+                  <Label htmlFor="message-card">Your message</Label>
+                  <Textarea
+                    id="message-card"
+                    placeholder="Introduce yourself and explain why you're a good fit..."
+                  />
+                </div>
+              </div>
+              <DialogFooter>
+                <Button type="submit" onClick={handleApply}>Send Application</Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
           <Button variant="ghost" size="icon" onClick={handleSave}>
             <Heart className={cn("h-5 w-5", isSaved && "fill-red-500 text-red-500")} />
             <span className="sr-only">Save project</span>

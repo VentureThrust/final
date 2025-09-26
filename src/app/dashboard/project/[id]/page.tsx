@@ -1,3 +1,4 @@
+
 'use client';
 
 import { notFound, useParams } from "next/navigation";
@@ -10,6 +11,17 @@ import { Briefcase, MapPin, CheckCircle, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { useToast } from "@/hooks/use-toast";
 import { useAppContext } from "@/context/app-context";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 
 export default function ProjectDetailsPage() {
   const params = useParams();
@@ -108,7 +120,31 @@ export default function ProjectDetailsPage() {
                     ))}
                 </CardContent>
             </Card>
-             <Button size="lg" className="w-full" onClick={handleApply}>Apply Now</Button>
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button size="lg" className="w-full">Apply Now</Button>
+              </DialogTrigger>
+              <DialogContent className="sm:max-w-[425px]">
+                <DialogHeader>
+                  <DialogTitle>Apply to {project.title}</DialogTitle>
+                  <DialogDescription>
+                    Send a message to {project.company} along with your application.
+                  </DialogDescription>
+                </DialogHeader>
+                <div className="grid gap-4 py-4">
+                  <div className="grid w-full items-center gap-1.5">
+                    <Label htmlFor="message">Your message</Label>
+                    <Textarea
+                      id="message"
+                      placeholder="Introduce yourself and explain why you're a good fit for this project..."
+                    />
+                  </div>
+                </div>
+                <DialogFooter>
+                  <Button type="submit" onClick={handleApply}>Send Application</Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
         </div>
       </div>
     </div>
