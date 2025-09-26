@@ -1,6 +1,6 @@
 import { ResponsiveHeader } from '@/components/dashboard/responsive-header';
 import { SidebarNav } from '@/components/dashboard/sidebar-nav';
-import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
+import { SidebarProvider } from '@/components/ui/sidebar';
 
 export default function DashboardLayout({
   children,
