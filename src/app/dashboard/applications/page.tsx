@@ -12,8 +12,27 @@ import { Button } from "@/components/ui/button";
 import { MoreHorizontal, ArrowUpRight } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
-// This is now empty, it will be populated dynamically via context.
-const applicants: any[] = []
+// This is now populated with dummy data for testing.
+const applicants = [
+  {
+    name: 'Alice Johnson',
+    avatar: 'https://picsum.photos/seed/alice/100/100',
+    project: 'AI-Powered Personal Finance Advisor',
+    status: 'New'
+  },
+  {
+    name: 'Charlie Davis',
+    avatar: 'https://picsum.photos/seed/charlie/100/100',
+    project: 'AI-Powered Personal Finance Advisor',
+    status: 'Viewed'
+  },
+  {
+    name: 'Bob Williams',
+    avatar: 'https://picsum.photos/seed/bob/100/100',
+    project: 'Sustainable E-commerce Marketplace',
+    status: 'New'
+  }
+]
 
 export default function ApplicationsPage() {
   return (
