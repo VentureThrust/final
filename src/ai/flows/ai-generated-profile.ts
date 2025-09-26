@@ -12,12 +12,12 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const GenerateProfileInputSchema = z.object({
-  name: z.string().describe('The user\'s name.'),
-  startup: z.string().describe('The name of the user\'s startup.'),
-  experience: z.string().describe('The user\'s previous experience.'),
+  name: z.string().describe("The user's name."),
+  startup: z.string().describe("The name of the user's startup."),
+  experience: z.string().describe("The user's previous experience."),
   skills: z.string().describe('A comma separated list of the user\'s skills.'),
   lookingFor: z.string().describe('What the user is looking for in a co-founder or team member.'),
-  startupDescription: z.string().describe('A detailed description of the user\'s startup.'),
+  startupDescription: z.string().describe("A detailed description of the user's startup."),
   college: z.string().describe('The college the user attended.'),
   companies: z.string().describe('The companies the user has worked with.'),
 });
@@ -36,20 +36,20 @@ const prompt = ai.definePrompt({
   name: 'generateProfilePrompt',
   input: {schema: GenerateProfileInputSchema},
   output: {schema: GenerateProfileOutputSchema},
-  prompt: `You are an AI assistant designed to create user profiles for a startup collaboration platform.
+  prompt: `You are an AI assistant creating a user profile bio for a startup collaboration platform.
 
-  Based on the information provided, generate a comprehensive and engaging profile that highlights the user\'s skills, experience, and startup.
+  Generate a concise, one-paragraph bio based *only* on the information provided below. Do not invent any new information, names, or details.
 
-  Name: {{{name}}}
-  Startup: {{{startup}}}
-  Experience: {{{experience}}}
-  Skills: {{{skills}}}
-  Looking For: {{{lookingFor}}}
+  User's Name: {{{name}}}
+  Startup Name: {{{startup}}}
   Startup Description: {{{startupDescription}}}
-  College: {{{college}}}
-  Companies: {{{companies}}}
+  User's Experience: {{{experience}}}
+  User's Skills: {{{skills}}}
+  User's Education: {{{college}}}
+  Previous Companies: {{{companies}}}
+  What they are looking for: {{{lookingFor}}}
 
-  Profile:
+  Synthesize these points into a professional bio.
 `,
 });
 
