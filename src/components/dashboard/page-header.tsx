@@ -15,7 +15,7 @@ export function PageHeader({ title, description, children }: PageHeaderProps) {
         </h1>
         <p className="text-muted-foreground">{description}</p>
       </div>
-      {children && <div className="flex shrink-0 items-center gap-2">{children}</div>}
+      {children && <div className="flex shrink-0 items-center gap-2 self-end md:self-auto">{children}</div>}
     </div>
   );
 }

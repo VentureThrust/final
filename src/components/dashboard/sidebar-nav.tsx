@@ -11,6 +11,7 @@ import {
   SidebarContent,
   SidebarGroup,
   SidebarGroupLabel,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -35,7 +36,6 @@ import {
 } from "../ui/tooltip";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
-import { useSidebar } from "@/components/ui/sidebar";
 
 function ProfileLink() {
     const { profile } = useAppContext();
@@ -63,8 +63,8 @@ function ProfileLink() {
                       <AvatarFallback>{getInitials(profile.name)}</AvatarFallback>
                     </Avatar>
                     <div className={cn(
-                        "flex flex-col overflow-hidden",
-                        state === 'collapsed' && "hidden"
+                        "flex flex-col overflow-hidden transition-all duration-300",
+                        state === 'collapsed' && "w-0 opacity-0"
                       )}>
                       <span className="text-sm font-semibold truncate">
                         {profile.name}
