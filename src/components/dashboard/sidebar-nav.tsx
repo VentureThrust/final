@@ -36,25 +36,73 @@ import {
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
+function ProfileLink() {
+    const { profile } = useAppContext();
+    const { state } = useSidebar();
+    
+    const getInitials = (name: string) => {
+        if (!name) return "";
+        return name
+        .split(" ")
+        .map((n) => n[0])
+        .join("");
+    };
+
+    return (
+        <TooltipProvider>
+            <Tooltip>
+                <TooltipTrigger asChild>
+                <Link href="/dashboard/profile" className="w-full">
+                  <div className={cn(
+                      "flex items-center gap-1 p-2 rounded-md hover:bg-sidebar-accent",
+                      state === 'collapsed' && "justify-center"
+                    )}>
+                    <Avatar>
+                      <AvatarImage src={profile.avatarUrl} alt={profile.name} />
+                      <AvatarFallback>{getInitials(profile.name)}</AvatarFallback>
+                    </Avatar>
+                    <div className={cn(
+                        "flex flex-col overflow-hidden",
+                        state === 'collapsed' && "hidden"
+                      )}>
+                      <span className="text-sm font-semibold truncate">
+                        {profile.name}
+                      </span>
+                      <span className="text-xs text-muted-foreground truncate">
+                        {profile.email}
+                      </span>
+                    </div>
+                  </div>
+                </Link>
+              </TooltipTrigger>
+              <TooltipContent
+                side="right"
+                align="center"
+                hidden={state !== "collapsed"}
+                className="w-52"
+              >
+                <div className="flex flex-col text-left">
+                  <span className="font-semibold">{profile.name}</span>
+                  <span className="text-xs text-muted-foreground">
+                    {profile.email}
+                  </span>
+                </div>
+              </TooltipContent>
+            </Tooltip>
+        </TooltipProvider>
+    )
+}
+
+
 export function SidebarNav() {
   const pathname = usePathname();
-  const { profile } = useAppContext();
-  const { state } = useSidebar();
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
     setIsClient(true);
   }, []);
 
-
   const isActive = (path: string) => pathname === path;
-  const getInitials = (name: string) => {
-    if (!name) return "";
-    return name
-      .split(" ")
-      .map((n) => n[0])
-      .join("");
-  };
 
   return (
     <Sidebar>
@@ -150,49 +198,7 @@ export function SidebarNav() {
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
-        {isClient && (
-          <TooltipProvider>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Link href="/dashboard/profile" className="w-full">
-                  <div className={cn(
-                      "flex items-center gap-1 p-2 rounded-md hover:bg-sidebar-accent",
-                      state === 'collapsed' && "justify-center"
-                    )}>
-                    <Avatar>
-                      <AvatarImage src={profile.avatarUrl} alt={profile.name} />
-                      <AvatarFallback>{getInitials(profile.name)}</AvatarFallback>
-                    </Avatar>
-                    <div className={cn(
-                        "flex flex-col overflow-hidden",
-                        state === 'collapsed' && "hidden"
-                      )}>
-                      <span className="text-sm font-semibold truncate">
-                        {profile.name}
-                      </span>
-                      <span className="text-xs text-muted-foreground truncate">
-                        {profile.email}
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              </TooltipTrigger>
-              <TooltipContent
-                side="right"
-                align="center"
-                hidden={state !== "collapsed"}
-                className="w-52"
-              >
-                <div className="flex flex-col text-left">
-                  <span className="font-semibold">{profile.name}</span>
-                  <span className="text-xs text-muted-foreground">
-                    {profile.email}
-                  </span>
-                </div>
-              </TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
-        )}
+        {isClient && <ProfileLink />}
 
         <Link href="/" className="w-full">
           <SidebarMenuButton tooltip="Logout">
