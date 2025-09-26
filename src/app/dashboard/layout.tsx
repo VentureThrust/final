@@ -9,11 +9,15 @@ export default function DashboardLayout({
 }) {
   return (
     <SidebarProvider>
-      <div className="flex">
+      <div className="flex min-h-screen">
         <SidebarNav />
-        <SidebarInset>
-          <ResponsiveHeader />
-          <div className="p-4 sm:p-6 lg:p-8">{children}</div>
+        <SidebarInset className="flex-1 min-w-0">
+          <div className="flex flex-col min-h-screen w-full">
+            <ResponsiveHeader />
+            <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-auto">
+              {children}
+            </main>
+          </div>
         </SidebarInset>
       </div>
     </SidebarProvider>

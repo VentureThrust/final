@@ -9,7 +9,9 @@ const nextConfig: NextConfig = {
     ignoreDuringBuilds: true,
   },
   // This is to allow cross-origin requests in the development environment.
-  allowedDevOrigins: ["**"],
+  experimental: {
+    allowedHosts: ["**"],
+  },
   images: {
     remotePatterns: [
       {
