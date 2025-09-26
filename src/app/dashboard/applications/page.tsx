@@ -12,26 +12,8 @@ import { Button } from "@/components/ui/button";
 import { MoreHorizontal, ArrowUpRight } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
-const applicants = [
-    {
-        name: 'John Smith',
-        avatar: 'https://picsum.photos/seed/applicant1/40/40',
-        project: 'AI-Powered Personal Finance Advisor',
-        status: 'New'
-    },
-    {
-        name: 'Emily White',
-        avatar: 'https://picsum.photos/seed/applicant2/40/40',
-        project: 'Sustainable Packaging Marketplace',
-        status: 'In Review'
-    },
-    {
-        name: 'David Chen',
-        avatar: 'https://picsum.photos/seed/applicant3/40/40',
-        project: 'AI-Powered Personal Finance Advisor',
-        status: 'Contacted'
-    }
-]
+// This is now empty, it will be populated dynamically via context.
+const applicants: any[] = []
 
 export default function ApplicationsPage() {
   return (
@@ -40,47 +22,56 @@ export default function ApplicationsPage() {
         title="Applications Received"
         description="Review and manage applications for your projects."
       />
-      <div className="rounded-lg border">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Applicant</TableHead>
-              <TableHead>Project</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Actions</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {applicants.map((applicant) => (
-              <TableRow key={applicant.name}>
-                <TableCell className="font-medium">
-                    <div className="flex items-center gap-3">
-                        <Avatar className="h-8 w-8">
-                            <AvatarImage src={applicant.avatar} alt={applicant.name}/>
-                            <AvatarFallback>{applicant.name.charAt(0)}</AvatarFallback>
-                        </Avatar>
-                        <span>{applicant.name}</span>
-                    </div>
-                </TableCell>
-                <TableCell>{applicant.project}</TableCell>
-                <TableCell>
-                  <Badge variant={applicant.status === 'New' ? 'default' : 'secondary'}>{applicant.status}</Badge>
-                </TableCell>
-                <TableCell>
-                    <div className="flex items-center gap-2">
-                        <Button variant="outline" size="sm">
-                            View Profile <ArrowUpRight className="ml-2 h-4 w-4"/>
-                        </Button>
-                        <Button variant="ghost" size="icon">
-                            <MoreHorizontal className="h-4 w-4" />
-                        </Button>
-                    </div>
-                </TableCell>
+      {applicants.length > 0 ? (
+        <div className="rounded-lg border">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Applicant</TableHead>
+                <TableHead>Project</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead>Actions</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
+            </TableHeader>
+            <TableBody>
+              {applicants.map((applicant) => (
+                <TableRow key={applicant.name}>
+                  <TableCell className="font-medium">
+                      <div className="flex items-center gap-3">
+                          <Avatar className="h-8 w-8">
+                              <AvatarImage src={applicant.avatar} alt={applicant.name}/>
+                              <AvatarFallback>{applicant.name.charAt(0)}</AvatarFallback>
+                          </Avatar>
+                          <span>{applicant.name}</span>
+                      </div>
+                  </TableCell>
+                  <TableCell>{applicant.project}</TableCell>
+                  <TableCell>
+                    <Badge variant={applicant.status === 'New' ? 'default' : 'secondary'}>{applicant.status}</Badge>
+                  </TableCell>
+                  <TableCell>
+                      <div className="flex items-center gap-2">
+                          <Button variant="outline" size="sm">
+                              View Profile <ArrowUpRight className="ml-2 h-4 w-4"/>
+                          </Button>
+                          <Button variant="ghost" size="icon">
+                              <MoreHorizontal className="h-4 w-4" />
+                          </Button>
+                      </div>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      ) : (
+         <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/30 p-12 text-center">
+            <h3 className="text-lg font-semibold">No Applications Received</h3>
+            <p className="mt-2 text-sm text-muted-foreground">
+                You have not received any applications for your projects yet.
+            </p>
+        </div>
+      )}
     </div>
   );
 }

@@ -22,8 +22,14 @@ export default function DashboardPage() {
   const [industryFilter, setIndustryFilter] = useState("all");
   const [locationFilter, setLocationFilter] = useState("all");
 
-  const industries = useMemo(() => ["all", ...new Set(projects.map((p) => p.industry))], [projects]);
-  const locations = useMemo(() => ["all", ...new Set(projects.map((p) => p.location))], [projects]);
+  const industries = useMemo(() => {
+    if (projects.length === 0) return [];
+    return ["all", ...new Set(projects.map((p) => p.industry))];
+  }, [projects]);
+  const locations = useMemo(() => {
+    if (projects.length === 0) return [];
+    return ["all", ...new Set(projects.map((p) => p.location))];
+  }, [projects]);
 
   const filteredProjects = useMemo(() => {
     return projects.filter(project => {
@@ -64,7 +70,7 @@ export default function DashboardPage() {
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
-        <Select value={industryFilter} onValueChange={setIndustryFilter}>
+        <Select value={industryFilter} onValueChange={setIndustryFilter} disabled={industries.length === 0}>
           <SelectTrigger>
             <SelectValue placeholder="Filter by industry" />
           </SelectTrigger>
@@ -76,7 +82,7 @@ export default function DashboardPage() {
             ))}
           </SelectContent>
         </Select>
-        <Select value={locationFilter} onValueChange={setLocationFilter}>
+        <Select value={locationFilter} onValueChange={setLocationFilter} disabled={locations.length === 0}>
           <SelectTrigger>
             <SelectValue placeholder="Filter by location" />
           </SelectTrigger>
@@ -90,11 +96,20 @@ export default function DashboardPage() {
         </Select>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {filteredProjects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
-      </div>
+      {filteredProjects.length > 0 ? (
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {filteredProjects.map((project) => (
+                <ProjectCard key={project.id} project={project} />
+            ))}
+        </div>
+      ) : (
+        <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/30 p-12 text-center">
+            <h3 className="text-lg font-semibold">No Projects Found</h3>
+            <p className="mt-2 text-sm text-muted-foreground">
+                There are no projects listed yet. Be the first to host one!
+            </p>
+        </div>
+      )}
     </div>
   );
 }
