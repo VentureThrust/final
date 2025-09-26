@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Button } from "@/components/ui/button";
@@ -14,13 +15,18 @@ import { PlusCircle, Search } from "lucide-react";
 import Link from "next/link";
 import { ProjectCard } from "@/components/dashboard/project-card";
 import { useAppContext } from "@/context/app-context";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 export default function DashboardPage() {
   const { projects } = useAppContext();
   const [searchTerm, setSearchTerm] = useState("");
   const [industryFilter, setIndustryFilter] = useState("all");
   const [locationFilter, setLocationFilter] = useState("all");
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const industries = useMemo(() => {
     if (projects.length === 0) return [];
@@ -70,7 +76,7 @@ export default function DashboardPage() {
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
-        <Select value={industryFilter} onValueChange={setIndustryFilter} disabled={industries.length === 0}>
+        <Select value={industryFilter} onValueChange={setIndustryFilter} disabled={!isClient || industries.length === 0}>
           <SelectTrigger>
             <SelectValue placeholder="Filter by industry" />
           </SelectTrigger>
@@ -82,7 +88,7 @@ export default function DashboardPage() {
             ))}
           </SelectContent>
         </Select>
-        <Select value={locationFilter} onValueChange={setLocationFilter} disabled={locations.length === 0}>
+        <Select value={locationFilter} onValueChange={setLocationFilter} disabled={!isClient || locations.length === 0}>
           <SelectTrigger>
             <SelectValue placeholder="Filter by location" />
           </SelectTrigger>
@@ -96,7 +102,11 @@ export default function DashboardPage() {
         </Select>
       </div>
 
-      {filteredProjects.length > 0 ? (
+      {!isClient ? (
+         <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/30 p-12 text-center">
+            <h3 className="text-lg font-semibold">Loading Projects...</h3>
+        </div>
+      ) : filteredProjects.length > 0 ? (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filteredProjects.map((project) => (
                 <ProjectCard key={project.id} project={project} />
