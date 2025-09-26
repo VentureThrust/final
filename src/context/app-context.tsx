@@ -1,0 +1,105 @@
+"use client";
+
+import { initialProjects, initialUser } from "@/lib/placeholder-data";
+import { createContext, useContext, useState, type ReactNode } from "react";
+
+export type Project = {
+  id: string;
+  title: string;
+  company: string;
+  logoUrl: string;
+  description: string;
+  skills: string[];
+  incentives: string | string[];
+  location: string;
+  industry: string;
+};
+
+export type Application = Project & {
+  status: 'Pending' | 'Viewed' | 'Accepted' | 'Rejected';
+}
+
+export type UserProfile = {
+    name: string;
+    email: string;
+    avatarUrl: string;
+    startup: string;
+    experience: string;
+    skills: string;
+    lookingFor: string;
+    startupDescription: string;
+    college: string;
+    companies: string;
+    bio: string;
+}
+
+type AppContextType = {
+  profile: UserProfile;
+  setProfile: (profile: UserProfile) => void;
+  projects: Project[];
+  addProject: (project: Project) => void;
+  myApplications: Application[];
+  addApplication: (application: Application) => void;
+  savedProjects: Project[];
+  toggleSaveProject: (project: Project) => void;
+};
+
+const AppContext = createContext<AppContextType | undefined>(undefined);
+
+export function AppProvider({ children }: { children: ReactNode }) {
+  const [profile, setProfile] = useState<UserProfile>({
+    ...initialUser.profile,
+    email: initialUser.email,
+    avatarUrl: initialUser.avatarUrl,
+  });
+  const [projects, setProjects] = useState<Project[]>(initialProjects);
+  const [myApplications, setMyApplications] = useState<Application[]>([]);
+  const [savedProjects, setSavedProjects] = useState<Project[]>([]);
+
+  const addProject = (project: Project) => {
+    setProjects(prev => [project, ...prev]);
+  };
+
+  const addApplication = (application: Application) => {
+    // Prevent duplicate applications
+    if(!myApplications.some(app => app.id === application.id)) {
+        setMyApplications(prev => [application, ...prev]);
+    }
+  };
+
+  const toggleSaveProject = (project: Project) => {
+    setSavedProjects(prev => {
+        const isSaved = prev.some(p => p.id === project.id);
+        if (isSaved) {
+            return prev.filter(p => p.id !== project.id);
+        } else {
+            return [project, ...prev];
+        }
+    });
+  }
+
+  return (
+    <AppContext.Provider
+      value={{
+        profile,
+        setProfile,
+        projects,
+        addProject,
+        myApplications,
+        addApplication,
+        savedProjects,
+        toggleSaveProject
+      }}
+    >
+      {children}
+    </AppContext.Provider>
+  );
+}
+
+export function useAppContext() {
+  const context = useContext(AppContext);
+  if (context === undefined) {
+    throw new Error("useAppContext must be used within an AppProvider");
+  }
+  return context;
+}

@@ -1,11 +1,21 @@
+"use client";
+
 import { PageHeader } from "@/components/dashboard/page-header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { user } from "@/lib/placeholder-data";
+import { useAppContext } from "@/context/app-context";
 import { Edit } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function ProfilePage() {
-    const { profile } = user;
+    const { profile } = useAppContext();
+    const router = useRouter();
+
+    if (!profile.name) {
+      // In a real app, you might have a loading state
+      // or redirect if the profile is truly empty after fetching.
+      return <div>Loading profile...</div>
+    }
 
     return (
         <div className="space-y-8">
@@ -13,7 +23,7 @@ export default function ProfilePage() {
                 title="My Profile"
                 description="View and manage your personal and professional information."
             >
-                <Button variant="outline">
+                <Button variant="outline" onClick={() => router.push('/create-profile')}>
                     <Edit className="mr-2 h-4 w-4"/>
                     Edit Profile
                 </Button>
@@ -41,7 +51,7 @@ export default function ProfilePage() {
                         </CardHeader>
                         <CardContent>
                             <p className="text-sm text-muted-foreground">{profile.lookingFor}</p>
-                        </CrdContent>
+                        </CardContent>
                     </Card>
                 </div>
                 <div className="lg:col-span-1 space-y-8">

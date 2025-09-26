@@ -14,9 +14,11 @@ import {
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
+import { useAppContext } from "@/context/app-context";
 import { useToast } from "@/hooks/use-toast";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2, Wand2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -34,6 +36,8 @@ const formSchema = z.object({
 export function HostProjectForm() {
   const { toast } = useToast();
   const [isPending, startTransition] = useTransition();
+  const { addProject, profile } = useAppContext();
+  const router = useRouter();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -76,12 +80,24 @@ export function HostProjectForm() {
   };
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+    const newProject = {
+        id: new Date().getTime().toString(), // simple unique id
+        title: values.title,
+        company: profile.startup || 'My Startup',
+        logoUrl: 'https://picsum.photos/seed/new-project/100/100', // placeholder logo
+        description: values.description,
+        skills: values.skills.split(',').map(s => s.trim()),
+        incentives: values.incentives,
+        location: 'Remote', // default location
+        industry: 'Tech' // default industry
+    };
+    addProject(newProject);
     toast({
       title: "Project Hosted!",
       description: "Your project is now live on StartupVerse.",
     });
     form.reset();
+    router.push('/dashboard');
   }
 
   return (

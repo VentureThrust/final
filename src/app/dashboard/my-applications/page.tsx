@@ -10,7 +10,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { myApplications } from "@/lib/placeholder-data";
 import { Button } from "@/components/ui/button";
 import { ArrowUpRight, MessageSquare, Send } from "lucide-react";
 import Image from "next/image";
@@ -27,9 +26,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import Link from "next/link";
+import { useAppContext } from "@/context/app-context";
 
 export default function MyApplicationsPage() {
   const { toast } = useToast();
+  const { myApplications } = useAppContext();
 
   const handleSendMessage = () => {
     toast({

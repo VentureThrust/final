@@ -1,3 +1,5 @@
+"use client";
+
 import { PageHeader } from "@/components/dashboard/page-header";
 import {
   Table,
@@ -8,12 +10,14 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { projects } from "@/lib/placeholder-data";
 import { Button } from "@/components/ui/button";
 import { MoreHorizontal } from "lucide-react";
+import { useAppContext } from "@/context/app-context";
 
 export default function MyProjectsPage() {
-  // For this example, we'll just show all projects as "my projects"
+  const { projects } = useAppContext();
+  // For this example, we'll just show all projects as "my projects" for simplicity.
+  // In a real app, this would be filtered by the current user's ID.
   const myProjects = projects.slice(0, 3);
 
   return (

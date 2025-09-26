@@ -20,27 +20,28 @@ import {
   LogOut,
   PlusCircle,
   Rocket,
-  Settings,
   Users,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { user } from "@/lib/placeholder-data";
+import { useAppContext } from "@/context/app-context";
 
 export function SidebarNav() {
   const pathname = usePathname();
+  const { profile } = useAppContext();
   const isActive = (path: string) => pathname === path;
   const getInitials = (name: string) => {
+    if (!name) return "";
     return name.split(' ').map(n => n[0]).join('');
   }
 
   return (
     <Sidebar>
       <SidebarHeader>
-        <div className="flex items-center gap-2">
+        <Link href="/dashboard" className="flex items-center gap-2">
           <Rocket className="h-6 w-6 text-primary" />
           <h1 className="font-headline text-lg font-semibold">StartupVerse</h1>
-        </div>
+        </Link>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
@@ -110,16 +111,18 @@ export function SidebarNav() {
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
-        <div className="flex items-center gap-3">
-            <Avatar>
-                <AvatarImage src={user.avatarUrl} alt={user.name}/>
-                <AvatarFallback>{getInitials(user.name)}</AvatarFallback>
-            </Avatar>
-            <div className="flex flex-col">
-                <span className="text-sm font-semibold">{user.name}</span>
-                <span className="text-xs text-muted-foreground">{user.email}</span>
-            </div>
-        </div>
+        <Link href="/dashboard/profile" className="w-full">
+          <div className="flex items-center gap-3 p-2 rounded-md hover:bg-sidebar-accent">
+              <Avatar>
+                  <AvatarImage src={profile.avatarUrl} alt={profile.name}/>
+                  <AvatarFallback>{getInitials(profile.name)}</AvatarFallback>
+              </Avatar>
+              <div className="flex flex-col">
+                  <span className="text-sm font-semibold">{profile.name}</span>
+                  <span className="text-xs text-muted-foreground">{profile.email}</span>
+              </div>
+          </div>
+        </Link>
         <Link href="/" className="w-full">
             <SidebarMenuButton>
                 <LogOut />

@@ -1,6 +1,5 @@
 'use client';
 
-import { projects } from "@/lib/placeholder-data";
 import { notFound, useParams } from "next/navigation";
 import Image from "next/image";
 import { PageHeader } from "@/components/dashboard/page-header";
@@ -10,10 +9,12 @@ import { Button } from "@/components/ui/button";
 import { Briefcase, MapPin, CheckCircle, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { useToast } from "@/hooks/use-toast";
+import { useAppContext } from "@/context/app-context";
 
 export default function ProjectDetailsPage() {
   const params = useParams();
   const id = Array.isArray(params.id) ? params.id[0] : params.id;
+  const { projects, addApplication } = useAppContext();
   const project = projects.find((p) => p.id === id);
   const { toast } = useToast();
 
@@ -22,6 +23,7 @@ export default function ProjectDetailsPage() {
   }
 
   const handleApply = () => {
+    addApplication({ ...project, status: 'Pending' });
     toast({
       title: "Application Sent!",
       description: `You have successfully applied to "${project.title}".`,

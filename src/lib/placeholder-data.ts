@@ -1,4 +1,7 @@
-export const user = {
+// This file is now primarily for providing initial data to the context.
+// The application state will manage changes from here on.
+
+export const initialUser = {
   name: 'Alex Doe',
   email: 'alex.doe@example.com',
   avatarUrl: 'https://picsum.photos/seed/user-avatar/100/100',
@@ -11,10 +14,11 @@ export const user = {
     startupDescription: 'A platform to connect local farmers directly with consumers using a subscription model.',
     college: 'Stanford University',
     companies: 'Google, Facebook',
+    bio: ''
   },
 };
 
-export const projects = [
+export const initialProjects = [
   {
     id: '1',
     title: 'AI-Powered Personal Finance Advisor',
@@ -81,14 +85,4 @@ export const projects = [
     location: 'Boston, MA',
     industry: 'HealthTech'
   },
-];
-
-export const myApplications = [
-    { ...projects[1], status: 'Viewed' },
-    { ...projects[3], status: 'Pending' },
-];
-
-export const savedProjects = [
-    projects[0],
-    projects[4],
 ];

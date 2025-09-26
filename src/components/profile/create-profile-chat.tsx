@@ -18,6 +18,9 @@ import { useState, useTransition, FormEvent, useRef, useEffect } from "react";
 import { ScrollArea } from "../ui/scroll-area";
 import { Textarea } from "../ui/textarea";
 import { Label } from "../ui/label";
+import { useAppContext } from "@/context/app-context";
+import type { UserProfile } from "@/context/app-context";
+
 
 type Message = {
   sender: 'bot' | 'user';
@@ -38,6 +41,7 @@ const questions = [
 export function CreateProfileChat() {
   const router = useRouter();
   const { toast } = useToast();
+  const { profile, setProfile } = useAppContext();
   const [isPending, startTransition] = useTransition();
   const [step, setStep] = useState<'chat' | 'review'>('chat');
   
@@ -46,9 +50,10 @@ export function CreateProfileChat() {
     { sender: 'bot', text: questions[0].question },
   ]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [formData, setFormData] = useState<{[key: string]: string}>({});
+  const [formData, setFormData] = useState<Partial<UserProfile>>(profile || {});
   const [inputValue, setInputValue] = useState("");
-  const [generatedProfile, setGeneratedProfile] = useState("");
+  const [generatedProfileBio, setGeneratedProfileBio] = useState("");
+
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -66,12 +71,16 @@ export function CreateProfileChat() {
 
   const handleChatSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!inputValue.trim()) return;
+    if (!inputValue.trim() && questions[currentQuestionIndex].key !== 'college' && questions[currentQuestionIndex].key !== 'companies') {
+        return;
+    }
 
-    const newMessages: Message[] = [...messages, { sender: 'user', text: inputValue }];
+
+    const newMessages: Message[] = [...messages, { sender: 'user', text: inputValue || "Skipped" }];
     const currentQuestion = questions[currentQuestionIndex];
     
-    setFormData(prev => ({ ...prev, [currentQuestion.key]: inputValue }));
+    const newFormData = { ...formData, [currentQuestion.key]: inputValue };
+    setFormData(newFormData);
     setInputValue("");
     
     if (currentQuestionIndex < questions.length - 1) {
@@ -84,11 +93,10 @@ export function CreateProfileChat() {
 
       startTransition(async () => {
         try {
-          const result = await generateProfile({
-            ...formData,
-            [currentQuestion.key]: inputValue,
-          } as any);
-          setGeneratedProfile(result.profile);
+          const result = await generateProfile(newFormData as any);
+          setGeneratedProfileBio(result.profile);
+          // We keep the detailed fields in formData and add the generated bio
+          setFormData(prev => ({...prev, bio: result.profile}));
           setStep('review');
         } catch (error) {
           console.error("Error generating profile:", error);
@@ -105,6 +113,22 @@ export function CreateProfileChat() {
   
   const handleFinalSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const finalProfileData = {
+        name: (event.currentTarget.elements.namedItem('name-final') as HTMLInputElement).value,
+        startup: (event.currentTarget.elements.namedItem('startup-final') as HTMLInputElement).value,
+        startupDescription: formData.startupDescription || '',
+        college: formData.college || '',
+        companies: formData.companies || '',
+        experience: formData.experience || '',
+        skills: (event.currentTarget.elements.namedItem('skills-final') as HTMLInputElement).value,
+        lookingFor: formData.lookingFor || '',
+        bio: (event.currentTarget.elements.namedItem('profile-bio') as HTMLTextAreaElement).value,
+        email: profile.email, // Preserve existing email and avatar
+        avatarUrl: profile.avatarUrl,
+    };
+    
+    setProfile(finalProfileData);
+
     toast({
       title: "Profile Created!",
       description: "Welcome to StartupVerse. Redirecting you to the dashboard.",
@@ -125,19 +149,19 @@ export function CreateProfileChat() {
             <CardContent className="space-y-4">
                 <div className="grid gap-2">
                   <Label htmlFor="name-final">Full Name</Label>
-                  <Input id="name-final" defaultValue={formData.name} />
+                  <Input id="name-final" name="name-final" defaultValue={formData.name} />
                 </div>
                  <div className="grid gap-2">
                   <Label htmlFor="startup-final">Startup</Label>
-                  <Input id="startup-final" defaultValue={formData.startup} />
+                  <Input id="startup-final" name="startup-final" defaultValue={formData.startup} />
                 </div>
                 <div className="grid gap-2">
                     <Label htmlFor="profile-bio">AI-Generated Bio</Label>
-                    <Textarea id="profile-bio" rows={8} defaultValue={generatedProfile} />
+                    <Textarea id="profile-bio" name="profile-bio" rows={8} defaultValue={generatedProfileBio} />
                 </div>
                 <div className="grid gap-2">
                   <Label htmlFor="skills-final">Skills</Label>
-                  <Input id="skills-final" defaultValue={formData.skills} />
+                  <Input id="skills-final" name="skills-final" defaultValue={formData.skills} />
                 </div>
             </CardContent>
             <CardFooter>

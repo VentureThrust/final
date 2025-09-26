@@ -15,34 +15,36 @@ import { Briefcase, Heart, MapPin, CheckCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/hooks/use-toast";
 import Link from "next/link";
-
-type Project = {
-  id: string;
-  title: string;
-  company: string;
-  logoUrl: string;
-  description: string;
-  skills: string[];
-  incentives: string;
-  location: string;
-  industry: string;
-};
+import type { Project } from "@/context/app-context";
+import { useAppContext } from "@/context/app-context";
 
 interface ProjectCardProps {
   project: Project;
-  isSaved?: boolean;
 }
 
-export function ProjectCard({ project, isSaved = false }: ProjectCardProps) {
-  const incentives = project.incentives.split(',').map(s => s.trim());
+export function ProjectCard({ project }: ProjectCardProps) {
   const { toast } = useToast();
+  const { addApplication, savedProjects, toggleSaveProject } = useAppContext();
+  const isSaved = savedProjects.some(p => p.id === project.id);
 
   const handleApply = () => {
+    addApplication({ ...project, status: 'Pending' });
     toast({
       title: "Application Sent!",
       description: `You have successfully applied to "${project.title}".`,
     });
   };
+  
+  const handleSave = () => {
+    toggleSaveProject(project);
+    toast({
+        title: isSaved ? "Project Unsaved" : "Project Saved!",
+        description: isSaved ? `"${project.title}" was removed from your saved projects.` : `"${project.title}" was added to your saved projects.`
+    });
+  }
+
+  const incentives = Array.isArray(project.incentives) ? project.incentives : [project.incentives];
+
 
   return (
     <Card className="flex flex-col h-full">
@@ -89,13 +91,13 @@ export function ProjectCard({ project, isSaved = false }: ProjectCardProps) {
             {incentives.map(incentive => (
                 <div key={incentive} className="flex items-center gap-1.5 text-xs text-accent-foreground/80 bg-accent/20 rounded-full px-2 py-1">
                     <CheckCircle className="h-3 w-3 text-accent" />
-                    <span>{incentive}</span>
+                    <span className="capitalize">{incentive}</span>
                 </div>
             ))}
         </div>
         <div className="flex w-full items-center justify-between">
           <Button onClick={handleApply}>Apply Now</Button>
-          <Button variant="ghost" size="icon">
+          <Button variant="ghost" size="icon" onClick={handleSave}>
             <Heart className={cn("h-5 w-5", isSaved && "fill-red-500 text-red-500")} />
             <span className="sr-only">Save project</span>
           </Button>
