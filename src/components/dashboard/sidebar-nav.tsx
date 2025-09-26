@@ -49,7 +49,7 @@ export function SidebarNav() {
           <SidebarMenu>
             <SidebarMenuItem>
               <Link href="/dashboard" className="w-full">
-                <SidebarMenuButton isActive={isActive("/dashboard")}>
+                <SidebarMenuButton tooltip="Discover Projects" isActive={isActive("/dashboard")}>
                   <Home />
                   <span>Discover Projects</span>
                 </SidebarMenuButton>
@@ -63,7 +63,7 @@ export function SidebarNav() {
           <SidebarMenu>
             <SidebarMenuItem>
               <Link href="/dashboard/host-project" className="w-full">
-                <SidebarMenuButton isActive={isActive("/dashboard/host-project")}>
+                <SidebarMenuButton tooltip="Host a Project" isActive={isActive("/dashboard/host-project")}>
                   <PlusCircle />
                   <span>Host a Project</span>
                 </SidebarMenuButton>
@@ -71,7 +71,7 @@ export function SidebarNav() {
             </SidebarMenuItem>
             <SidebarMenuItem>
               <Link href="/dashboard/my-projects" className="w-full">
-                <SidebarMenuButton isActive={isActive("/dashboard/my-projects")}>
+                <SidebarMenuButton tooltip="My Projects" isActive={isActive("/dashboard/my-projects")}>
                   <FolderKanban />
                   <span>My Projects</span>
                 </SidebarMenuButton>
@@ -79,7 +79,7 @@ export function SidebarNav() {
             </SidebarMenuItem>
              <SidebarMenuItem>
               <Link href="/dashboard/applications" className="w-full">
-                <SidebarMenuButton isActive={isActive("/dashboard/applications")}>
+                <SidebarMenuButton tooltip="Applications" isActive={isActive("/dashboard/applications")}>
                   <Briefcase />
                   <span>Applications</span>
                 </SidebarMenuButton>
@@ -93,7 +93,7 @@ export function SidebarNav() {
           <SidebarMenu>
             <SidebarMenuItem>
               <Link href="/dashboard/my-applications" className="w-full">
-                <SidebarMenuButton isActive={isActive("/dashboard/my-applications")}>
+                <SidebarMenuButton tooltip="My Applications" isActive={isActive("/dashboard/my-applications")}>
                   <Users />
                   <span>My Applications</span>
                 </SidebarMenuButton>
@@ -101,7 +101,7 @@ export function SidebarNav() {
             </SidebarMenuItem>
             <SidebarMenuItem>
               <Link href="/dashboard/saved-projects" className="w-full">
-                <SidebarMenuButton isActive={isActive("/dashboard/saved-projects")}>
+                <SidebarMenuButton tooltip="Saved Projects" isActive={isActive("/dashboard/saved-projects")}>
                   <Heart />
                   <span>Saved Projects</span>
                 </SidebarMenuButton>
@@ -117,14 +117,14 @@ export function SidebarNav() {
                   <AvatarImage src={profile.avatarUrl} alt={profile.name}/>
                   <AvatarFallback>{getInitials(profile.name)}</AvatarFallback>
               </Avatar>
-              <div className="flex flex-col">
-                  <span className="text-sm font-semibold">{profile.name}</span>
-                  <span className="text-xs text-muted-foreground">{profile.email}</span>
+              <div className="flex flex-col overflow-hidden">
+                  <span className="text-sm font-semibold truncate">{profile.name}</span>
+                  <span className="text-xs text-muted-foreground truncate">{profile.email}</span>
               </div>
           </div>
         </Link>
         <Link href="/" className="w-full">
-            <SidebarMenuButton>
+            <SidebarMenuButton tooltip="Logout">
                 <LogOut />
                 <span>Logout</span>
             </SidebarMenuButton>
