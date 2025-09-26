@@ -8,10 +8,12 @@ export default function DashboardLayout({
 }) {
   return (
     <SidebarProvider>
-      <SidebarNav />
-      <SidebarInset>
-        <div className="p-4 sm:p-6 lg:p-8">{children}</div>
-      </SidebarInset>
+      <div className="flex">
+        <SidebarNav />
+        <SidebarInset>
+          <div className="p-4 sm:p-6 lg:p-8">{children}</div>
+        </SidebarInset>
+      </div>
     </SidebarProvider>
   );
 }
