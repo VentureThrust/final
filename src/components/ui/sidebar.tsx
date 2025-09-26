@@ -27,6 +27,7 @@ type SidebarContext = {
   setOpenMobile: (open: boolean) => void
   isMobile: boolean
   isHovered: boolean
+  setIsHovered: (hovered: boolean) => void;
 }
 
 const SidebarContext = React.createContext<SidebarContext | null>(null)
@@ -66,6 +67,7 @@ const SidebarProvider = React.forwardRef<
         openMobile,
         setOpenMobile,
         isHovered,
+        setIsHovered,
       }),
       [state, isMobile, openMobile, isHovered]
     )
@@ -75,8 +77,6 @@ const SidebarProvider = React.forwardRef<
         <TooltipProvider delayDuration={0}>
           <div
             ref={ref}
-            onMouseEnter={() => !isMobile && setIsHovered(true)}
-            onMouseLeave={() => !isMobile && setIsHovered(false)}
             style={
               {
                 "--sidebar-width": SIDEBAR_WIDTH,
@@ -85,7 +85,7 @@ const SidebarProvider = React.forwardRef<
               } as React.CSSProperties
             }
             className={cn(
-              "group/sidebar-wrapper flex min-h-svh w-full",
+              "group/sidebar-wrapper",
               className
             )}
             {...props}
@@ -111,7 +111,7 @@ const Sidebar = React.forwardRef<
     },
     ref
   ) => {
-    const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
+    const { isMobile, state, openMobile, setOpenMobile, setIsHovered } = useSidebar()
 
     if (isMobile) {
       return (
@@ -136,6 +136,8 @@ const Sidebar = React.forwardRef<
     return (
       <div
         ref={ref}
+        onMouseEnter={() => !isMobile && setIsHovered(true)}
+        onMouseLeave={() => !isMobile && setIsHovered(false)}
         className={cn(
             "hidden md:block text-sidebar-foreground border-r bg-sidebar transition-[width] duration-300 ease-in-out",
             state === 'expanded' ? "w-[var(--sidebar-width)]" : "w-[var(--sidebar-width-icon)]",
