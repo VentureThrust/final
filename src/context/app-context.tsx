@@ -1,7 +1,7 @@
 "use client";
 
 import { initialProjects } from "@/lib/placeholder-data";
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useState, type ReactNode, useEffect } from "react";
 
 export type Project = {
   id: string;
@@ -36,8 +36,8 @@ export type UserProfile = {
 // Helper function to create a blank profile
 const createInitialProfile = (): UserProfile => ({
     name: '',
-    email: 'user@example.com', // A default email
-    avatarUrl: `https://picsum.photos/seed/${Math.random()}/100/100`, // A random avatar
+    email: '',
+    avatarUrl: '', 
     startup: '',
     experience: '',
     skills: '',
@@ -52,6 +52,7 @@ const createInitialProfile = (): UserProfile => ({
 type AppContextType = {
   profile: UserProfile;
   setProfile: (profile: UserProfile) => void;
+  setEmail: (email: string) => void;
   projects: Project[];
   addProject: (project: Project) => void;
   myApplications: Application[];
@@ -67,6 +68,16 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [projects, setProjects] = useState<Project[]>(initialProjects);
   const [myApplications, setMyApplications] = useState<Application[]>([]);
   const [savedProjects, setSavedProjects] = useState<Project[]>([]);
+
+  // Initialize profile with a random avatar if one isn't set
+  useEffect(() => {
+    if (!profile.avatarUrl) {
+      setProfile(prev => ({
+        ...prev,
+        avatarUrl: `https://picsum.photos/seed/${Math.random()}/100/100`
+      }));
+    }
+  }, [profile.avatarUrl]);
 
   const addProject = (project: Project) => {
     setProjects(prev => [project, ...prev]);
@@ -88,13 +99,18 @@ export function AppProvider({ children }: { children: ReactNode }) {
             return [project, ...prev];
         }
     });
-  }
+  };
+
+  const setEmail = (email: string) => {
+    setProfile(prev => ({ ...prev, email }));
+  };
 
   return (
     <AppContext.Provider
       value={{
         profile,
         setProfile,
+        setEmail,
         projects,
         addProject,
         myApplications,

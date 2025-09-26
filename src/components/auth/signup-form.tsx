@@ -11,15 +11,21 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useAppContext } from "@/context/app-context";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { FormEvent } from "react";
 
 export function SignupForm() {
   const router = useRouter();
+  const { setEmail } = useAppContext();
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const emailInput = event.currentTarget.elements.namedItem('email') as HTMLInputElement;
+    if (emailInput) {
+      setEmail(emailInput.value);
+    }
     // In a real app, you'd handle registration here.
     // For this prototype, we'll just redirect to the profile creation page.
     router.push("/create-profile");
