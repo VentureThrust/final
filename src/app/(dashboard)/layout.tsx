@@ -1,36 +1,21 @@
-import type { Metadata } from 'next';
-import './globals.css';
-import { Toaster } from '@/components/ui/toaster';
+import { ResponsiveHeader } from '@/components/dashboard/responsive-header';
+import { SidebarNav } from '@/components/dashboard/sidebar-nav';
+import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 
-export const metadata: Metadata = {
-  title: 'StartupVerse',
-  description:
-    'A platform for startups at MVP stage to post their projects and for applicants to apply.',
-};
-
-export default function RootLayout({
+export default function DashboardLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="en" className="dark">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&family=Space+Grotesk:wght@400;500;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="font-body antialiased">
-        {children}
-        <Toaster />
-      </body>
-    </html>
+    <SidebarProvider>
+      <div className="flex min-h-screen">
+        <SidebarNav />
+        <SidebarInset>
+          <ResponsiveHeader />
+          <div className="flex-1 p-4 sm:p-6 lg:p-8">{children}</div>
+        </SidebarInset>
+      </div>
+    </SidebarProvider>
   );
 }
