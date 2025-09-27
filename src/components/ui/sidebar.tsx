@@ -55,7 +55,7 @@ const SidebarProvider = React.forwardRef<
   ) => {
     const isMobile = useIsMobile()
     const [openMobile, setOpenMobile] = React.useState(false)
-    const [state, setState] = React.useState<"expanded" | "collapsed">("collapsed")
+    const [state, setState] = React.useState<"expanded" | "collapsed">("expanded")
 
     const contextValue = React.useMemo<SidebarContext>(
       () => ({
