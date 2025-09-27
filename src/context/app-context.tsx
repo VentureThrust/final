@@ -49,6 +49,7 @@ export type Conversation = {
     applicantAvatar: string;
     projectName: string;
     messages: Message[];
+    personId: string;
 };
   
 
@@ -84,6 +85,7 @@ type AppContextType = {
   people: UserProfile[];
   connections: UserProfile[];
   addConnection: (person: UserProfile) => void;
+  startOrSelectConversation: (person: UserProfile) => string;
 };
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -110,7 +112,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   
   useEffect(() => {
     // Add the user's own profile to the list of people if it's not already there
-    if (profile.name && !people.some(p => p.email === profile.email)) {
+    if (profile.name && profile.email && !people.some(p => p.email === profile.email)) {
       setPeople(prev => [profile, ...prev]);
     }
   }, [profile, people]);
@@ -170,6 +172,26 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const startOrSelectConversation = (person: UserProfile): string => {
+    const existingConvo = conversations.find(c => c.personId === person.email);
+    if (existingConvo) {
+      return existingConvo.id;
+    }
+    
+    const newConvo: Conversation = {
+      id: `convo_${new Date().getTime()}`,
+      applicantName: person.name,
+      applicantAvatar: person.avatarUrl,
+      projectName: `Direct Message with ${person.name}`,
+      messages: [],
+      personId: person.email,
+    };
+
+    setConversations(prev => [newConvo, ...prev]);
+    return newConvo.id;
+  };
+
+
   return (
     <AppContext.Provider
       value={{
@@ -188,6 +210,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         people,
         connections,
         addConnection,
+        startOrSelectConversation,
       }}
     >
       {children}

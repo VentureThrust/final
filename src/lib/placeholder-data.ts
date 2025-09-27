@@ -1,7 +1,7 @@
 
 // This file is now primarily for providing initial data to the context.
 // The application state will manage changes from here on.
-import type { UserProfile } from "@/context/app-context";
+import type { UserProfile, Conversation } from "@/context/app-context";
 
 export const initialProjects = [
     {
@@ -58,7 +58,7 @@ export const initialProjects = [
     }
 ];
 
-export const initialConversations = [
+export const initialConversations: Conversation[] = [
     {
         id: 'convo1',
         applicantName: 'Alice Johnson',
@@ -67,7 +67,8 @@ export const initialConversations = [
         messages: [
             { id: 'msg1', sender: 'them', text: 'Hi, I saw your project and I\'m very interested. My background in machine learning and finance seems like a perfect fit.', timestamp: '10:30 AM' },
             { id: 'msg2', sender: 'me', text: 'Thanks for reaching out, Alice! Could you tell me more about your experience with recommendation engines?', timestamp: '10:32 AM' },
-        ]
+        ],
+        personId: 'alice@example.com' 
     },
     {
         id: 'convo2',
@@ -76,7 +77,8 @@ export const initialConversations = [
         projectName: 'Sustainable E-commerce Marketplace',
         messages: [
             { id: 'msg3', sender: 'them', text: 'Hello! I\'m a full-stack developer with a passion for sustainability. I\'d love to contribute to your marketplace.', timestamp: 'Yesterday' },
-        ]
+        ],
+        personId: 'bob@example.com'
     }
 ];
 
@@ -120,4 +122,4 @@ export const initialPeople: UserProfile[] = [
         companies: 'NewYork-Presbyterian Hospital',
         bio: 'Sophia combines her deep clinical knowledge with new-found technical skills to build CuraConnect. Her goal is to improve patient-provider communication and is looking for team members to help bring her vision to life.'
     },
-]
+];

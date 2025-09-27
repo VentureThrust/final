@@ -16,6 +16,7 @@ import { MessageSquare, UserPlus, Check } from "lucide-react";
 import type { UserProfile } from "@/context/app-context";
 import { useToast } from "@/hooks/use-toast";
 import { useAppContext } from "@/context/app-context";
+import { useRouter } from "next/navigation";
 
 interface PersonCardProps {
     person: UserProfile;
@@ -33,7 +34,8 @@ const getInitials = (name: string) => {
 
 export function PersonCard({ person, isConnection = false }: PersonCardProps) {
     const { toast } = useToast();
-    const { addConnection, connections } = useAppContext();
+    const { addConnection, connections, startOrSelectConversation } = useAppContext();
+    const router = useRouter();
 
     const alreadyConnected = isConnection || connections.some(c => c.email === person.email);
 
@@ -46,10 +48,8 @@ export function PersonCard({ person, isConnection = false }: PersonCardProps) {
     }
 
     const handleMessage = () => {
-        toast({
-            title: "Feature Coming Soon!",
-            description: "Direct messaging will be enabled in a future update."
-        });
+        const conversationId = startOrSelectConversation(person);
+        router.push(`/dashboard/messages?selected=${conversationId}`);
     }
 
     return (

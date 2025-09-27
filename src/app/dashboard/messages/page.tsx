@@ -1,16 +1,28 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { PageHeader } from '@/components/dashboard/page-header';
 import { useAppContext } from '@/context/app-context';
 import type { Conversation } from '@/context/app-context';
 import { ChatList } from '@/components/dashboard/chat/chat-list';
 import { ChatView } from '@/components/dashboard/chat/chat-view';
+import { useSearchParams } from 'next/navigation';
 
 export default function MessagesPage() {
-  const { conversations } = useAppContext();
+  const { conversations, people } = useAppContext();
   const [selectedConversation, setSelectedConversation] = useState<Conversation | null>(null);
+  const searchParams = useSearchParams();
+  const selectedId = searchParams.get('selected');
+
+  useEffect(() => {
+    if (selectedId) {
+      const convo = conversations.find(c => c.id === selectedId);
+      if (convo) {
+        setSelectedConversation(convo);
+      }
+    }
+  }, [selectedId, conversations]);
 
   return (
     <div className="flex flex-col h-[calc(100vh-4rem)]">
