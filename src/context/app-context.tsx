@@ -14,6 +14,8 @@ export type Project = {
   incentives: string | string[];
   location: string;
   industry: string;
+  teamSize: number;
+  stage: 'Idea' | 'MVP' | 'Launched';
 };
 
 export type Application = Project & {

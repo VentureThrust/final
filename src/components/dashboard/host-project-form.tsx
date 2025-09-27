@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { useAppContext } from "@/context/app-context";
 import { useToast } from "@/hooks/use-toast";
@@ -31,6 +32,10 @@ const formSchema = z.object({
   incentives: z.enum(["equity", "co-founder", "stipend", "partnership"], {
     required_error: "You need to select an incentive type.",
   }),
+  teamSize: z.coerce.number().min(1, "Team size must be at least 1."),
+  stage: z.enum(['Idea', 'MVP', 'Launched'], {
+    required_error: "You need to select a project stage."
+  }),
 });
 
 export function HostProjectForm() {
@@ -46,6 +51,7 @@ export function HostProjectForm() {
       projectIdea: "",
       description: "",
       skills: "",
+      teamSize: 1,
     },
   });
 
@@ -89,7 +95,9 @@ export function HostProjectForm() {
         skills: values.skills.split(',').map(s => s.trim()),
         incentives: values.incentives,
         location: 'Remote', // default location
-        industry: 'Tech' // default industry
+        industry: 'Tech', // default industry
+        teamSize: values.teamSize,
+        stage: values.stage,
     };
     addProject(newProject);
     toast({
@@ -157,6 +165,44 @@ export function HostProjectForm() {
             </FormItem>
           )}
         />
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <FormField
+              control={form.control}
+              name="teamSize"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Team Size</FormLabel>
+                  <FormControl>
+                    <Input type="number" min="1" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+             <FormField
+              control={form.control}
+              name="stage"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Project Stage</FormLabel>
+                   <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select the current stage" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value="Idea">Idea</SelectItem>
+                      <SelectItem value="MVP">MVP/Prototype</SelectItem>
+                      <SelectItem value="Launched">Launched</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+        </div>
 
         <FormField
           control={form.control}

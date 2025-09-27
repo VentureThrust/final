@@ -12,6 +12,8 @@ export const initialProjects = [
       incentives: ['equity', 'co-founder'],
       location: 'San Francisco, CA',
       industry: 'FinTech',
+      teamSize: 3,
+      stage: 'MVP',
     },
     {
       id: '2',
@@ -23,6 +25,8 @@ export const initialProjects = [
       incentives: ['stipend', 'equity'],
       location: 'Remote',
       industry: 'E-commerce',
+      teamSize: 5,
+      stage: 'Launched',
     },
     {
       id: '3',
@@ -34,6 +38,8 @@ export const initialProjects = [
       incentives: ['co-founder'],
       location: 'New York, NY',
       industry: 'EdTech',
+      teamSize: 2,
+      stage: 'Idea',
     },
     {
       id: '4',
@@ -45,6 +51,8 @@ export const initialProjects = [
       incentives: ['equity', 'partnership'],
       location: 'Austin, TX',
       industry: 'HealthTech',
+      teamSize: 4,
+      stage: 'MVP',
     }
 ];
 

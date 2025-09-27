@@ -22,6 +22,8 @@ export default function DashboardPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [industryFilter, setIndustryFilter] = useState("all");
   const [locationFilter, setLocationFilter] = useState("all");
+  const [teamSizeFilter, setTeamSizeFilter] = useState("all");
+  const [stageFilter, setStageFilter] = useState("all");
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
@@ -38,6 +40,17 @@ export default function DashboardPage() {
     return ["all", ...new Set(projects.map((p) => p.location))];
   }, [projects, isClient]);
 
+  const teamSizes = useMemo(() => {
+    if (!isClient) return [];
+    return ["all", ...new Set(projects.map((p) => p.teamSize.toString()))].sort();
+  }, [projects, isClient]);
+
+  const stages = useMemo(() => {
+    if (!isClient) return [];
+    return ["all", ...new Set(projects.map((p) => p.stage))];
+  }, [projects, isClient]);
+
+
   const filteredProjects = useMemo(() => {
     return projects.filter(project => {
         const matchesSearch =
@@ -47,10 +60,12 @@ export default function DashboardPage() {
         
         const matchesIndustry = industryFilter === 'all' || project.industry === industryFilter;
         const matchesLocation = locationFilter === 'all' || project.location === locationFilter;
+        const matchesTeamSize = teamSizeFilter === 'all' || project.teamSize.toString() === teamSizeFilter;
+        const matchesStage = stageFilter === 'all' || project.stage === stageFilter;
 
-        return matchesSearch && matchesIndustry && matchesLocation;
+        return matchesSearch && matchesIndustry && matchesLocation && matchesTeamSize && matchesStage;
     });
-  }, [projects, searchTerm, industryFilter, locationFilter]);
+  }, [projects, searchTerm, industryFilter, locationFilter, teamSizeFilter, stageFilter]);
 
 
   return (
@@ -67,8 +82,8 @@ export default function DashboardPage() {
         </Link>
       </PageHeader>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
-        <div className="relative md:col-span-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="relative md:col-span-2 lg:col-span-3 xl:col-span-2">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input 
             placeholder="Search by title, company, or skills..." 
@@ -97,6 +112,30 @@ export default function DashboardPage() {
             {locations.map((location) => (
               <SelectItem key={location} value={location}>
                 {location === 'all' ? 'All Locations' : location}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Select value={stageFilter} onValueChange={setStageFilter} disabled={!isClient || stages.length === 0}>
+          <SelectTrigger>
+            <SelectValue placeholder="Filter by stage" />
+          </SelectTrigger>
+          <SelectContent>
+            {stages.map((stage) => (
+              <SelectItem key={stage} value={stage}>
+                {stage === 'all' ? 'All Stages' : stage}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Select value={teamSizeFilter} onValueChange={setTeamSizeFilter} disabled={!isClient || teamSizes.length === 0}>
+          <SelectTrigger>
+            <SelectValue placeholder="Filter by team size" />
+          </SelectTrigger>
+          <SelectContent>
+            {teamSizes.map((size) => (
+              <SelectItem key={size} value={size}>
+                {size === 'all' ? 'Any Team Size' : `${size} members`}
               </SelectItem>
             ))}
           </SelectContent>
