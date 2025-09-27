@@ -21,6 +21,9 @@ export default {
         headline: ['"Space Grotesk"', 'sans-serif'],
         code: ['"Source Code Pro"', 'monospace'],
       },
+      gridTemplateColumns: {
+        'responsive-cards': 'repeat(auto-fill, minmax(320px, 1fr))',
+      },
       colors: {
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',

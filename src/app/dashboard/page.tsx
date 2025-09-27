@@ -29,13 +29,14 @@ export default function DashboardPage() {
   }, []);
 
   const industries = useMemo(() => {
-    if (projects.length === 0) return [];
+    if (!isClient) return [];
     return ["all", ...new Set(projects.map((p) => p.industry))];
-  }, [projects]);
+  }, [projects, isClient]);
+
   const locations = useMemo(() => {
-    if (projects.length === 0) return [];
+    if (!isClient) return [];
     return ["all", ...new Set(projects.map((p) => p.location))];
-  }, [projects]);
+  }, [projects, isClient]);
 
   const filteredProjects = useMemo(() => {
     return projects.filter(project => {
@@ -107,7 +108,7 @@ export default function DashboardPage() {
             <h3 className="text-lg font-semibold">Loading Projects...</h3>
         </div>
       ) : filteredProjects.length > 0 ? (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-responsive-cards gap-6">
             {filteredProjects.map((project) => (
                 <ProjectCard key={project.id} project={project} />
             ))}
