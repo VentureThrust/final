@@ -13,7 +13,7 @@ export const initialProjects = [
       location: 'San Francisco, CA',
       industry: 'FinTech',
       teamSize: 3,
-      stage: 'MVP',
+      stage: 'MVP' as 'Idea' | 'MVP' | 'Launched',
     },
     {
       id: '2',
@@ -26,7 +26,7 @@ export const initialProjects = [
       location: 'Remote',
       industry: 'E-commerce',
       teamSize: 5,
-      stage: 'Launched',
+      stage: 'Launched' as 'Idea' | 'MVP' | 'Launched',
     },
     {
       id: '3',
@@ -39,7 +39,7 @@ export const initialProjects = [
       location: 'New York, NY',
       industry: 'EdTech',
       teamSize: 2,
-      stage: 'Idea',
+      stage: 'Idea' as 'Idea' | 'MVP' | 'Launched',
     },
     {
       id: '4',
@@ -52,7 +52,7 @@ export const initialProjects = [
       location: 'Austin, TX',
       industry: 'HealthTech',
       teamSize: 4,
-      stage: 'MVP',
+      stage: 'MVP' as 'Idea' | 'MVP' | 'Launched',
     }
 ];
 
@@ -77,3 +77,5 @@ export const initialConversations = [
         ]
     }
 ];
+
+    

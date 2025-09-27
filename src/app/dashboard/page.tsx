@@ -35,7 +35,11 @@ const categories = [
   "Healthcare",
   "Legal",
   "Marketplace",
-];
+  "FinTech",
+  "EdTech",
+  "HealthTech",
+  "Tech"
+].sort();
 
 export default function DashboardPage() {
   const { projects } = useAppContext();
@@ -52,17 +56,17 @@ export default function DashboardPage() {
 
   const locations = useMemo(() => {
     if (!isClient) return [];
-    return ["all", ...new Set(projects.map((p) => p.location))];
+    return ["all", ...Array.from(new Set(projects.map((p) => p.location)))];
   }, [projects, isClient]);
 
   const teamSizes = useMemo(() => {
     if (!isClient) return [];
-    return ["all", ...new Set(projects.map((p) => p.teamSize.toString()))].sort();
+    return ["all", ...Array.from(new Set(projects.map((p) => p.teamSize.toString())))].sort();
   }, [projects, isClient]);
 
   const stages = useMemo(() => {
     if (!isClient) return [];
-    return ["all", ...new Set(projects.map((p) => p.stage))];
+    return ["all", ...Array.from(new Set(projects.map((p) => p.stage)))];
   }, [projects, isClient]);
 
   const filteredProjects = useMemo(() => {
@@ -165,7 +169,7 @@ export default function DashboardPage() {
                         </div>
                     </PopoverContent>
                 </Popover>
-                 <Select value={locationFilter} onValueChange={setLocationFilter} disabled={!isClient || locations.length === 0}>
+                 <Select value={locationFilter} onValueChange={setLocationFilter} disabled={!isClient}>
                   <SelectTrigger className="w-auto h-9 text-xs">
                     <SelectValue placeholder="Location" />
                   </SelectTrigger>
@@ -177,7 +181,7 @@ export default function DashboardPage() {
                     ))}
                   </SelectContent>
                 </Select>
-                <Select value={teamSizeFilter} onValueChange={setTeamSizeFilter} disabled={!isClient || teamSizes.length === 0}>
+                <Select value={teamSizeFilter} onValueChange={setTeamSizeFilter} disabled={!isClient}>
                   <SelectTrigger className="w-auto h-9 text-xs">
                     <SelectValue placeholder="Team Size" />
                   </SelectTrigger>
@@ -189,7 +193,7 @@ export default function DashboardPage() {
                     ))}
                   </SelectContent>
                 </Select>
-                <Select value={stageFilter} onValueChange={setStageFilter} disabled={!isClient || stages.length === 0}>
+                <Select value={stageFilter} onValueChange={setStageFilter} disabled={!isClient}>
                   <SelectTrigger className="w-auto h-9 text-xs">
                     <SelectValue placeholder="Stage" />
                   </SelectTrigger>
@@ -257,3 +261,5 @@ export default function DashboardPage() {
     </div>
   );
 }
+
+    
