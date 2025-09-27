@@ -1,7 +1,7 @@
 
 "use client";
 
-import { initialProjects, initialConversations } from "@/lib/placeholder-data";
+import { initialProjects, initialConversations, initialPeople } from "@/lib/placeholder-data";
 import { createContext, useContext, useState, type ReactNode, useEffect } from "react";
 
 export type Project = {
@@ -81,6 +81,9 @@ type AppContextType = {
   toggleSaveProject: (project: Project) => void;
   conversations: Conversation[];
   addMessage: (conversationId: string, messageText: string) => void;
+  people: UserProfile[];
+  connections: UserProfile[];
+  addConnection: (person: UserProfile) => void;
 };
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -91,6 +94,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [myApplications, setMyApplications] = useState<Application[]>([]);
   const [savedProjects, setSavedProjects] = useState<Project[]>([]);
   const [conversations, setConversations] = useState<Conversation[]>(initialConversations);
+  const [people, setPeople] = useState<UserProfile[]>(initialPeople);
+  const [connections, setConnections] = useState<UserProfile[]>([]);
 
 
   // Initialize profile with a random avatar if one isn't set
@@ -102,6 +107,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
       }));
     }
   }, [profile.avatarUrl]);
+  
+  useEffect(() => {
+    // Add the user's own profile to the list of people if it's not already there
+    if (profile.name && !people.some(p => p.email === profile.email)) {
+      setPeople(prev => [profile, ...prev]);
+    }
+  }, [profile, people]);
 
   const addProject = (project: Project) => {
     setProjects(prev => [project, ...prev]);
@@ -151,6 +163,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
         return convo;
     }));
   };
+  
+  const addConnection = (person: UserProfile) => {
+    if (!connections.some(c => c.email === person.email)) {
+      setConnections(prev => [person, ...prev]);
+    }
+  };
 
   return (
     <AppContext.Provider
@@ -166,7 +184,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
         savedProjects,
         toggleSaveProject,
         conversations,
-        addMessage
+        addMessage,
+        people,
+        connections,
+        addConnection,
       }}
     >
       {children}

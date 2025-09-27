@@ -1,5 +1,6 @@
 // This file is now primarily for providing initial data to the context.
 // The application state will manage changes from here on.
+import type { UserProfile } from "@/context/app-context";
 
 export const initialProjects = [
     {
@@ -78,4 +79,44 @@ export const initialConversations = [
     }
 ];
 
-    
+export const initialPeople: UserProfile[] = [
+    {
+        name: 'Elena Rodriguez',
+        email: 'elena.r@example.com',
+        avatarUrl: 'https://picsum.photos/seed/elena/100/100',
+        startup: 'GreenStep',
+        experience: '5+ years in product management at top tech companies. Led teams to launch several successful consumer-facing apps.',
+        skills: 'Product Strategy, Agile Methodologies, User Research, A/B Testing',
+        lookingFor: 'A technical co-founder with a passion for sustainability and experience in mobile development.',
+        startupDescription: 'An app that helps users track and reduce their carbon footprint through gamified challenges and community features.',
+        college: 'University of California, Berkeley',
+        companies: 'Google, Asana',
+        bio: 'Elena is a seasoned product manager with a passion for building products that make a positive impact. She is currently working on GreenStep, a mobile app to help individuals combat climate change. She is looking for a technical co-founder to join her mission.'
+    },
+    {
+        name: 'Marcus Chen',
+        email: 'marcus.c@example.com',
+        avatarUrl: 'https://picsum.photos/seed/marcus/100/100',
+        startup: 'DataScribe',
+        experience: 'Ex-Google AI researcher. Specialized in Natural Language Processing and large language models.',
+        skills: 'Python, TensorFlow, PyTorch, NLP, LLMs',
+        lookingFor: 'A business-savvy co-founder to handle marketing, sales, and operations.',
+        startupDescription: 'An AI-powered tool that automatically generates documentation for complex codebases.',
+        college: 'Stanford University',
+        companies: 'Google Research',
+        bio: 'Marcus is an AI expert with deep experience in NLP. He is building DataScribe to solve the painful problem of outdated or non-existent documentation for software projects. He needs a partner to drive the business side of the venture.'
+    },
+    {
+        name: 'Sophia Dubois',
+        email: 'sophia.d@example.com',
+        avatarUrl: 'https://picsum.photos/seed/sophia/100/100',
+        startup: 'CuraConnect',
+        experience: 'Registered Nurse with 8 years of clinical experience. Recently completed a coding bootcamp to transition into health-tech.',
+        skills: 'Healthcare IT, Patient Care, JavaScript, React, Node.js',
+        lookingFor: 'A marketing expert and a UI/UX designer to create a user-friendly platform for patients and providers.',
+        startupDescription: 'A platform to streamline communication between patients and their care teams, improving post-discharge outcomes.',
+        college: 'Johns Hopkins University',
+        companies: 'NewYork-Presbyterian Hospital',
+        bio: 'Sophia combines her deep clinical knowledge with new-found technical skills to build CuraConnect. Her goal is to improve patient-provider communication and is looking for team members to help bring her vision to life.'
+    },
+]

@@ -25,6 +25,7 @@ import {
   Rocket,
   Users,
   Mail,
+  UserPlus,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -111,7 +112,7 @@ export function SidebarNav() {
 
   // Define navigation items
   const mainMenuItems = [
-    { href: "/dashboard", icon: Home, label: "Discover Projects" }
+    { href: "/dashboard", icon: Home, label: "Discover" }
   ];
 
   const startupMenuItems = [
@@ -123,7 +124,8 @@ export function SidebarNav() {
 
   const applicantMenuItems = [
     { href: "/dashboard/my-applications", icon: Users, label: "My Applications" },
-    { href: "/dashboard/saved-projects", icon: Heart, label: "Saved Projects" }
+    { href: "/dashboard/saved-projects", icon: Heart, label: "Saved Projects" },
+    { href: "/dashboard/connections", icon: UserPlus, label: "Connections" }
   ];
 
   const renderMenuItems = (items: typeof mainMenuItems) => (
@@ -234,5 +236,3 @@ export function SidebarNav() {
     </Sidebar>
   );
 }
-
-    

@@ -21,6 +21,7 @@ import { useAppContext } from "@/context/app-context";
 import { useEffect, useMemo, useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
+import { PersonCard } from "@/components/dashboard/people/person-card";
 
 const categories = [
   "AI",
@@ -42,7 +43,7 @@ const categories = [
 ].sort();
 
 export default function DashboardPage() {
-  const { projects } = useAppContext();
+  const { projects, people } = useAppContext();
   const [searchTerm, setSearchTerm] = useState("");
   const [industryFilter, setIndustryFilter] = useState<string[]>([]);
   const [locationFilter, setLocationFilter] = useState("all");
@@ -103,6 +104,15 @@ export default function DashboardPage() {
     teamSizeFilter,
     stageFilter,
   ]);
+  
+  const filteredPeople = useMemo(() => {
+    // For now, people search is simple. It can be expanded later.
+    return people.filter(person => 
+        person.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        person.skills.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+  }, [people, searchTerm]);
+
 
   const handleCategoryChange = (category: string) => {
     setIndustryFilter((prev) =>
@@ -125,6 +135,7 @@ export default function DashboardPage() {
             <TabsTrigger value="people" className="data-[state=active]:bg-transparent data-[state=active]:shadow-none data-[state=active]:border-b-2 data-[state=active]:border-primary rounded-none">People</TabsTrigger>
         </TabsList>
         <TabsContent value="all-projects" className="mt-6">
+          <>
             <div className="flex flex-wrap items-center gap-2 mb-4">
                 <Button variant="outline" size="sm" className="hidden md:inline-flex"><ListFilter className="mr-2 h-4 w-4"/> AI Rating</Button>
                 <Select>
@@ -140,7 +151,7 @@ export default function DashboardPage() {
                     <PopoverTrigger asChild>
                         <Button variant="outline" size="sm" className="h-9 text-xs">Category {industryFilter.length > 0 && `(${industryFilter.length})`}</Button>
                     </PopoverTrigger>
-                    <PopoverContent className="w-80">
+                    <PopoverContent className="w-80" position="popper">
                         <div className="grid gap-4">
                             <div className="space-y-2">
                                 <h4 className="font-medium leading-none">Filter by Categories</h4>
@@ -173,7 +184,7 @@ export default function DashboardPage() {
                   <SelectTrigger className="w-auto h-9 text-xs">
                     <SelectValue placeholder="Location" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent position="popper">
                     {locations.map((location) => (
                       <SelectItem key={location} value={location}>
                         {location === 'all' ? 'All Locations' : location}
@@ -185,7 +196,7 @@ export default function DashboardPage() {
                   <SelectTrigger className="w-auto h-9 text-xs">
                     <SelectValue placeholder="Team Size" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent position="popper">
                     {teamSizes.map((size) => (
                       <SelectItem key={size} value={size}>
                         {size === 'all' ? 'Any Team Size' : `${size} members`}
@@ -197,7 +208,7 @@ export default function DashboardPage() {
                   <SelectTrigger className="w-auto h-9 text-xs">
                     <SelectValue placeholder="Stage" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent position="popper">
                     {stages.map((stage) => (
                       <SelectItem key={stage} value={stage}>
                         {stage === 'all' ? 'All Stages' : stage}
@@ -240,6 +251,7 @@ export default function DashboardPage() {
                     </p>
                 </div>
             )}
+            </>
         </TabsContent>
          <TabsContent value="for-you" className="mt-6">
             <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/30 p-12 text-center">
@@ -250,16 +262,24 @@ export default function DashboardPage() {
             </div>
         </TabsContent>
          <TabsContent value="people" className="mt-6">
-            <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-muted-foreground/30 p-12 text-center">
-                <h3 className="text-lg font-semibold">Coming Soon</h3>
-                <p className="mt-2 text-sm text-muted-foreground">
-                    Discover and connect with talented people.
-                </p>
+           <div className="space-y-6">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input 
+                  placeholder="Search by name, skill, or role..."
+                  className="pl-10"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                />
+              </div>
+              <div className="grid grid-cols-responsive-cards gap-6">
+                {filteredPeople.map(person => (
+                  <PersonCard key={person.email} person={person} />
+                ))}
+              </div>
             </div>
         </TabsContent>
       </Tabs>
     </div>
   );
 }
-
-    
