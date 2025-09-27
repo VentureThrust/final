@@ -9,7 +9,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { PageHeader } from "@/components/dashboard/page-header";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   Popover,
@@ -17,11 +16,11 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { ListFilter, Search } from "lucide-react";
-import Link from "next/link";
 import { ProjectCard } from "@/components/dashboard/project-card";
 import { useAppContext } from "@/context/app-context";
 import { useEffect, useMemo, useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Badge } from "@/components/ui/badge";
 
 const categories = [
   "AI",
