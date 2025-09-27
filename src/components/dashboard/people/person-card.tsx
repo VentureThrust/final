@@ -12,7 +12,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { MessageSquare, UserPlus, Check } from "lucide-react";
+import { MessageSquare, UserPlus, Check, Clock } from "lucide-react";
 import type { UserProfile } from "@/context/app-context";
 import { useToast } from "@/hooks/use-toast";
 import { useAppContext } from "@/context/app-context";
@@ -34,16 +34,17 @@ const getInitials = (name: string) => {
 
 export function PersonCard({ person, isConnection = false }: PersonCardProps) {
     const { toast } = useToast();
-    const { addConnection, connections, startOrSelectConversation } = useAppContext();
+    const { addPendingConnection, connections, pendingConnections, startOrSelectConversation } = useAppContext();
     const router = useRouter();
 
     const alreadyConnected = isConnection || connections.some(c => c.email === person.email);
+    const requestPending = pendingConnections.some(c => c.email === person.email);
 
     const handleConnect = () => {
-        addConnection(person);
+        addPendingConnection(person);
         toast({
             title: "Connection Request Sent!",
-            description: `You are now connected with ${person.name}.`
+            description: `Your connection request to ${person.name} has been sent.`
         });
     }
 
@@ -51,6 +52,30 @@ export function PersonCard({ person, isConnection = false }: PersonCardProps) {
         const conversationId = startOrSelectConversation(person);
         router.push(`/dashboard/messages?selected=${conversationId}`);
     }
+
+    const getButtonState = () => {
+        if (alreadyConnected) {
+            return {
+                text: 'Connected',
+                icon: <Check className="mr-2 h-4 w-4" />,
+                disabled: true
+            };
+        }
+        if (requestPending) {
+            return {
+                text: 'Request Sent',
+                icon: <Clock className="mr-2 h-4 w-4" />,
+                disabled: true
+            };
+        }
+        return {
+            text: 'Connect',
+            icon: <UserPlus className="mr-2 h-4 w-4" />,
+            disabled: false
+        };
+    }
+
+    const buttonState = getButtonState();
 
     return (
         <Card className="flex flex-col h-full">
@@ -79,10 +104,10 @@ export function PersonCard({ person, isConnection = false }: PersonCardProps) {
             <CardFooter className="flex items-center justify-between">
                 <Button 
                     onClick={handleConnect}
-                    disabled={alreadyConnected}
+                    disabled={buttonState.disabled}
                 >
-                    {alreadyConnected ? <Check className="mr-2 h-4 w-4" /> : <UserPlus className="mr-2 h-4 w-4" />}
-                    {alreadyConnected ? 'Connected' : 'Connect'}
+                    {buttonState.icon}
+                    {buttonState.text}
                 </Button>
                 <Button variant="outline" size="icon" onClick={handleMessage}>
                     <MessageSquare className="h-5 w-5" />

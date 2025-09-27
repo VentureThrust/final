@@ -85,6 +85,8 @@ type AppContextType = {
   people: UserProfile[];
   connections: UserProfile[];
   addConnection: (person: UserProfile) => void;
+  pendingConnections: UserProfile[];
+  addPendingConnection: (person: UserProfile) => void;
   startOrSelectConversation: (person: UserProfile) => string;
 };
 
@@ -98,6 +100,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [conversations, setConversations] = useState<Conversation[]>(initialConversations);
   const [people, setPeople] = useState<UserProfile[]>(initialPeople);
   const [connections, setConnections] = useState<UserProfile[]>([]);
+  const [pendingConnections, setPendingConnections] = useState<UserProfile[]>([]);
 
 
   // Initialize profile with a random avatar if one isn't set
@@ -172,6 +175,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const addPendingConnection = (person: UserProfile) => {
+    if (!pendingConnections.some(c => c.email === person.email) && !connections.some(c => c.email === person.email)) {
+        setPendingConnections(prev => [person, ...prev]);
+    }
+  };
+
   const startOrSelectConversation = (person: UserProfile): string => {
     const existingConvo = conversations.find(c => c.personId === person.email);
     if (existingConvo) {
@@ -210,6 +219,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
         people,
         connections,
         addConnection,
+        pendingConnections,
+        addPendingConnection,
         startOrSelectConversation,
       }}
     >
