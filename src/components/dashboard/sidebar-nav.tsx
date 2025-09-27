@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -11,6 +12,7 @@ import {
   SidebarGroup,
   SidebarGroupLabel,
   useSidebar,
+  SidebarToggleButton,
 } from "@/components/ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -147,7 +149,7 @@ export function SidebarNav() {
   );
 
   return (
-    <Sidebar className="h-screen sticky top-0 border-r bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 z-40">
+    <Sidebar className="fixed top-0 left-0 h-screen border-r bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 z-40">
       <SidebarHeader className="border-b p-4">
         <Link 
           href="/dashboard" 
@@ -209,27 +211,28 @@ export function SidebarNav() {
       <SidebarFooter className="border-t p-4 space-y-2">
         {isClient && <ProfileLink />}
         
-        <Link href="/" className="w-full">
-          <SidebarMenuButton 
-            tooltip="Logout"
-            className="hover:bg-destructive/10 hover:text-destructive transition-colors duration-200"
-          >
-            <LogOut className="flex-shrink-0 h-5 w-5" />
-            <span className={cn(
-              'transition-all duration-300 truncate font-medium',
-              state === 'collapsed' && 'w-0 opacity-0'
-            )}>
-              Logout
-            </span>
-          </SidebarMenuButton>
-        </Link>
+        <div className={cn("flex items-center", state === 'collapsed' ? "justify-center" : "justify-between")}>
+          <Link href="/" className={cn(state === 'collapsed' && "w-full")}>
+            <SidebarMenuButton 
+              tooltip="Logout"
+              className="hover:bg-destructive/10 hover:text-destructive transition-colors duration-200"
+            >
+              <LogOut className="flex-shrink-0 h-5 w-5" />
+              <span className={cn(
+                'transition-all duration-300 truncate font-medium',
+                state === 'collapsed' && 'w-0 opacity-0'
+              )}>
+                Logout
+              </span>
+            </SidebarMenuButton>
+          </Link>
+          <div className={cn("transition-all duration-300", state === 'collapsed' && 'w-0 opacity-0 hidden')}>
+            <SidebarToggleButton />
+          </div>
+        </div>
       </SidebarFooter>
     </Sidebar>
   );
 }
 
-// Export sidebar widths for consistent spacing
-export const SIDEBAR_WIDTHS = {
-  expanded: "256px",
-  collapsed: "80px"
-};
+    

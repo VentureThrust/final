@@ -4,7 +4,7 @@
 import * as React from "react"
 import { Slot } from "@radix-ui/react-slot"
 import { VariantProps, cva } from "class-variance-authority"
-import { PanelLeft } from "lucide-react"
+import { PanelLeft, PanelLeftClose, PanelRightClose } from "lucide-react"
 
 import { useIsMobile } from "@/hooks/use-mobile"
 import { cn } from "@/lib/utils"
@@ -23,11 +23,10 @@ const SIDEBAR_WIDTH_ICON = "3.5rem"
 
 type SidebarContext = {
   state: "expanded" | "collapsed"
+  setState: (state: "expanded" | "collapsed") => void
   openMobile: boolean
   setOpenMobile: (open: boolean) => void
   isMobile: boolean
-  isHovered: boolean
-  setIsHovered: (hovered: boolean) => void;
 }
 
 const SidebarContext = React.createContext<SidebarContext | null>(null)
@@ -56,20 +55,17 @@ const SidebarProvider = React.forwardRef<
   ) => {
     const isMobile = useIsMobile()
     const [openMobile, setOpenMobile] = React.useState(false)
-    const [isHovered, setIsHovered] = React.useState(false)
-
-    const state = !isMobile && isHovered ? "expanded" : "collapsed"
+    const [state, setState] = React.useState<"expanded" | "collapsed">("collapsed")
 
     const contextValue = React.useMemo<SidebarContext>(
       () => ({
         state,
+        setState,
         isMobile,
         openMobile,
         setOpenMobile,
-        isHovered,
-        setIsHovered,
       }),
-      [state, isMobile, openMobile, isHovered]
+      [state, setState, isMobile, openMobile]
     )
 
     return (
@@ -111,7 +107,7 @@ const Sidebar = React.forwardRef<
     },
     ref
   ) => {
-    const { isMobile, state, openMobile, setOpenMobile, setIsHovered } = useSidebar()
+    const { isMobile, state, openMobile, setOpenMobile } = useSidebar()
 
     if (isMobile) {
       return (
@@ -119,7 +115,7 @@ const Sidebar = React.forwardRef<
           <SheetContent
             data-sidebar="sidebar"
             data-mobile="true"
-            className="w-[var(--sidebar-width-mobile)] bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
+            className="w-[var(--sidebar-width-mobile)] bg-sidebar-DEFAULT p-0 text-sidebar-foreground [&>button]:hidden"
             style={
               {
                 "--sidebar-width-mobile": SIDEBAR_WIDTH_MOBILE,
@@ -136,8 +132,6 @@ const Sidebar = React.forwardRef<
     return (
       <div
         ref={ref}
-        onMouseEnter={() => !isMobile && setIsHovered(true)}
-        onMouseLeave={() => !isMobile && setIsHovered(false)}
         className={cn(
             "hidden md:block text-sidebar-foreground border-r bg-sidebar transition-[width] duration-300 ease-in-out",
             state === 'expanded' ? "w-[var(--sidebar-width)]" : "w-[var(--sidebar-width-icon)]",
@@ -185,11 +179,13 @@ const SidebarInset = React.forwardRef<
   HTMLDivElement,
   React.ComponentProps<"main">
 >(({ className, ...props }, ref) => {
+  const { isMobile, state } = useSidebar();
   return (
     <main
       ref={ref}
       className={cn(
-        "relative flex min-h-svh flex-1 flex-col bg-background",
+        "relative flex min-h-svh flex-1 flex-col bg-background transition-[margin-left] duration-300 ease-in-out",
+        !isMobile && (state === 'expanded' ? "ml-[var(--sidebar-width)]" : "ml-[var(--sidebar-width-icon)]"),
         className
       )}
       {...props}
@@ -382,6 +378,34 @@ const SidebarMenuButton = React.forwardRef<
 )
 SidebarMenuButton.displayName = "SidebarMenuButton"
 
+const SidebarToggleButton = React.forwardRef<
+  HTMLButtonElement,
+  React.ComponentProps<typeof Button>
+>(({ className, ...props }, ref) => {
+  const { isMobile, state, setState } = useSidebar();
+
+  if (isMobile) return null;
+  
+  const toggle = () => {
+    setState(state === "expanded" ? "collapsed" : "expanded");
+  }
+
+  return (
+    <Button 
+      ref={ref}
+      variant="ghost" 
+      size="icon" 
+      className={cn("h-8 w-8", className)}
+      onClick={toggle}
+      {...props}
+    >
+      {state === 'collapsed' ? <PanelRightClose /> : <PanelLeftClose />}
+      <span className="sr-only">Toggle Sidebar</span>
+    </Button>
+  )
+})
+SidebarToggleButton.displayName = "SidebarToggleButton";
+
 export {
   Sidebar,
   SidebarContent,
@@ -396,4 +420,7 @@ export {
   SidebarProvider,
   SidebarTrigger,
   useSidebar,
+  SidebarToggleButton,
 }
+
+    
