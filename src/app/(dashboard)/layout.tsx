@@ -1,6 +1,6 @@
 import { ResponsiveHeader } from '@/components/dashboard/responsive-header';
 import { SidebarNav } from '@/components/dashboard/sidebar-nav';
-import { SidebarProvider } from '@/components/ui/sidebar';
+import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 
 export default function DashboardLayout({
   children,
@@ -9,14 +9,16 @@ export default function DashboardLayout({
 }) {
   return (
     <SidebarProvider>
-      <div className="flex h-screen overflow-hidden">
+      <div className="flex min-h-screen">
         <SidebarNav />
-        <div className="flex flex-1 flex-col overflow-hidden">
-          <ResponsiveHeader />
-          <main className="flex-1 overflow-y-auto">
-            <div className="p-4 sm:p-6 lg:p-8">{children}</div>
-          </main>
-        </div>
+        <SidebarInset className="flex-1 min-w-0">
+          <div className="flex flex-col min-h-screen w-full">
+            <ResponsiveHeader />
+            <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-auto">
+              {children}
+            </main>
+          </div>
+        </SidebarInset>
       </div>
     </SidebarProvider>
   );

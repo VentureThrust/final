@@ -147,86 +147,84 @@ export function SidebarNav() {
   );
 
   return (
-    <div className="fixed left-0 top-0 h-screen z-50">
-      <Sidebar className="h-full border-r bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-        <SidebarHeader className="border-b p-4">
-          <Link 
-            href="/dashboard" 
-            className={cn(
-              "flex items-center gap-2 min-h-[40px] transition-all duration-300",
-              state === 'collapsed' && "justify-center"
-            )}
+    <Sidebar className="h-screen sticky top-0 border-r bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 z-40">
+      <SidebarHeader className="border-b p-4">
+        <Link 
+          href="/dashboard" 
+          className={cn(
+            "flex items-center gap-2 min-h-[40px] transition-all duration-300",
+            state === 'collapsed' && "justify-center"
+          )}
+        >
+          <Rocket className="h-6 w-6 text-primary flex-shrink-0" />
+          <h1 className={cn(
+            "font-headline text-lg font-semibold transition-all duration-300 truncate",
+            state === 'collapsed' && 'w-0 opacity-0'
+          )}>
+            StartupVerse
+          </h1>
+        </Link>
+      </SidebarHeader>
+      
+      <SidebarContent className="flex-1 overflow-hidden hover:overflow-y-auto [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:bg-border [&::-webkit-scrollbar-thumb]:rounded-full">
+        <div className="space-y-6 py-4">
+          <SidebarGroup className="px-3">
+            <SidebarGroupLabel className={cn(
+              "text-xs font-semibold text-muted-foreground mb-2 px-3 transition-all duration-300",
+              state === 'collapsed' && 'text-center px-1'
+            )}>
+              {state === 'collapsed' ? '•' : 'Menu'}
+            </SidebarGroupLabel>
+            <SidebarMenu>
+              {renderMenuItems(mainMenuItems)}
+            </SidebarMenu>
+          </SidebarGroup>
+
+          <SidebarGroup className="px-3">
+            <SidebarGroupLabel className={cn(
+              "text-xs font-semibold text-muted-foreground mb-2 px-3 transition-all duration-300",
+              state === 'collapsed' && 'text-center px-1'
+            )}>
+              {state === 'collapsed' ? '•' : 'For Startups'}
+            </SidebarGroupLabel>
+            <SidebarMenu>
+              {renderMenuItems(startupMenuItems)}
+            </SidebarMenu>
+          </SidebarGroup>
+
+          <SidebarGroup className="px-3">
+            <SidebarGroupLabel className={cn(
+              "text-xs font-semibold text-muted-foreground mb-2 px-3 transition-all duration-300",
+              state === 'collapsed' && 'text-center px-1'
+            )}>
+              {state === 'collapsed' ? '•' : 'For Applicants'}
+            </SidebarGroupLabel>
+            <SidebarMenu>
+              {renderMenuItems(applicantMenuItems)}
+            </SidebarMenu>
+          </SidebarGroup>
+        </div>
+      </SidebarContent>
+      
+      <SidebarFooter className="border-t p-4 space-y-2">
+        {isClient && <ProfileLink />}
+        
+        <Link href="/" className="w-full">
+          <SidebarMenuButton 
+            tooltip="Logout"
+            className="hover:bg-destructive/10 hover:text-destructive transition-colors duration-200"
           >
-            <Rocket className="h-6 w-6 text-primary flex-shrink-0" />
-            <h1 className={cn(
-              "font-headline text-lg font-semibold transition-all duration-300 truncate",
+            <LogOut className="flex-shrink-0 h-5 w-5" />
+            <span className={cn(
+              'transition-all duration-300 truncate font-medium',
               state === 'collapsed' && 'w-0 opacity-0'
             )}>
-              StartupVerse
-            </h1>
-          </Link>
-        </SidebarHeader>
-        
-        <SidebarContent className="flex-1 overflow-hidden hover:overflow-y-auto [&::-webkit-scrollbar]:w-1 [&::-webkit-scrollbar-thumb]:bg-border [&::-webkit-scrollbar-thumb]:rounded-full">
-          <div className="space-y-6 py-4">
-            <SidebarGroup className="px-3">
-              <SidebarGroupLabel className={cn(
-                "text-xs font-semibold text-muted-foreground mb-2 px-3 transition-all duration-300",
-                state === 'collapsed' && 'text-center px-1'
-              )}>
-                {state === 'collapsed' ? '•' : 'Menu'}
-              </SidebarGroupLabel>
-              <SidebarMenu>
-                {renderMenuItems(mainMenuItems)}
-              </SidebarMenu>
-            </SidebarGroup>
-
-            <SidebarGroup className="px-3">
-              <SidebarGroupLabel className={cn(
-                "text-xs font-semibold text-muted-foreground mb-2 px-3 transition-all duration-300",
-                state === 'collapsed' && 'text-center px-1'
-              )}>
-                {state === 'collapsed' ? '•' : 'For Startups'}
-              </SidebarGroupLabel>
-              <SidebarMenu>
-                {renderMenuItems(startupMenuItems)}
-              </SidebarMenu>
-            </SidebarGroup>
-
-            <SidebarGroup className="px-3">
-              <SidebarGroupLabel className={cn(
-                "text-xs font-semibold text-muted-foreground mb-2 px-3 transition-all duration-300",
-                state === 'collapsed' && 'text-center px-1'
-              )}>
-                {state === 'collapsed' ? '•' : 'For Applicants'}
-              </SidebarGroupLabel>
-              <SidebarMenu>
-                {renderMenuItems(applicantMenuItems)}
-              </SidebarMenu>
-            </SidebarGroup>
-          </div>
-        </SidebarContent>
-        
-        <SidebarFooter className="border-t p-4 space-y-2">
-          {isClient && <ProfileLink />}
-          
-          <Link href="/" className="w-full">
-            <SidebarMenuButton 
-              tooltip="Logout"
-              className="hover:bg-destructive/10 hover:text-destructive transition-colors duration-200"
-            >
-              <LogOut className="flex-shrink-0 h-5 w-5" />
-              <span className={cn(
-                'transition-all duration-300 truncate font-medium',
-                state === 'collapsed' && 'w-0 opacity-0'
-              )}>
-                Logout
-              </span>
-            </SidebarMenuButton>
-          </Link>
-        </SidebarFooter>
-      </Sidebar>
-    </div>
+              Logout
+            </span>
+          </SidebarMenuButton>
+        </Link>
+      </SidebarFooter>
+    </Sidebar>
   );
 }
 
