@@ -22,6 +22,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { PersonCard } from "@/components/dashboard/people/person-card";
+import { Input } from "@/components/ui/input";
 
 const categories = [
   "AI",
