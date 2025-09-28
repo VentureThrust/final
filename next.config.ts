@@ -8,9 +8,9 @@ const nextConfig: NextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
+  // This is to allow cross-origin requests in the development environment.
   experimental: {
-    // This is to allow cross-origin requests in the development environment.
-    allowedDevOrigins: ["**"],
+    allowedHosts: ["**"],
   },
   images: {
     remotePatterns: [
@@ -27,7 +27,8 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       },
       {
-        protocol: 'https',
+        protocol: 'https'
+        ,
         hostname: 'picsum.photos',
         port: '',
         pathname: '/**',
